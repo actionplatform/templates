@@ -213,7 +213,7 @@ which tells the platform to protect `main`, `master` and `develop` on the code h
 
 `.github/dependabot.yml` keeps the templates current, weekly. GitHub Actions (this repository's workflows, `projects/_shared`, and the templates with their own workflows) are grouped into one pull request, majors included. `npm`, `composer`, `maven` and `nuget` cover every template manifest under `projects/` and group minor and patch updates, ignoring majors. Directories use `*` for the `{{cookiecutter.project_slug}}` segment because `{{` is glob syntax.
 
-Dependabot reads the manifests as they are in the repository, so the ones that are not valid until rendered cannot be watched: `pip` (`pyproject.toml`), `cargo` (`Cargo.toml`), `gomod` (`go.mod`), `bundler` (`Gemfile`) and `mix` (`mix.exs`) hold Jinja and fail to parse. Those templates, and `swift` and `sbt`, are updated by hand and the generated project gets its own `dependabot.yml`. A Dependabot pull request touching `projects/_shared` or a manifest needs `python scripts/shared.py --write` and a regenerated lockfile (see Conventions) before it passes.
+Dependabot reads the manifests as they are in the repository, so the ones that are not valid until rendered cannot be watched: `pip` (`pyproject.toml`), `cargo` (`Cargo.toml`), `gomod` (`go.mod`), `bundler` (`Gemfile`) and `mix` (`mix.exs`) hold Jinja and fail to parse. Those templates are updated by hand and the generated project gets its own `dependabot.yml`. A Dependabot pull request touching `projects/_shared` or a manifest needs `python scripts/shared.py --write` and a regenerated lockfile (see Conventions) before it passes.
 
 ## Shared files
 
