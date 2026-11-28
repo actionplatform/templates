@@ -34,6 +34,11 @@
       "description": "A command that runs once and exits, started by a scheduler."
     },
     {
+      "id": "worker",
+      "label": "Worker",
+      "description": "A long-running process that consumes messages from a queue and exits on a stop signal."
+    },
+    {
       "id": "docs",
       "label": "Documentation",
       "description": "Documentation site."
@@ -564,6 +569,20 @@
       "icons": {
         "language": "assets/icons/python.svg",
         "framework": "assets/icons/aws.svg"
+      }
+    },
+    {
+      "id": "worker/python/queue",
+      "type": "worker",
+      "stack": "python",
+      "template": "queue",
+      "framework": "redis",
+      "language": "python",
+      "description": "Python queue worker: Redis consumer with handlers, graceful shutdown and a health probe",
+      "default": true,
+      "icons": {
+        "language": "assets/icons/python.svg",
+        "framework": "assets/icons/redis.svg"
       }
     },
     {

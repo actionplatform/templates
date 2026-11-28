@@ -69,6 +69,7 @@ Under `projects/`, three levels: **type → stack → template**.
 |  | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> argparse | [`scheduled`](projects/automation/python/scheduled) | Scheduled Python jobs: `python -m app run <job>` |  |
 | `job` | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> argparse | [`basic`](projects/job/python/basic) | Python job: runs once, exits with a status code | ✓ |
 | `job` | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/aws.svg" width="18" height="18" alt="aws-sam"> aws-sam | [`lambda`](projects/job/python/lambda) | Python job on AWS Lambda: an event handler deployed with SAM | |
+| `worker` | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/redis.svg" width="18" height="18" alt="redis"> Redis | [`queue`](projects/worker/python/queue) | Python queue worker: Redis consumer with handlers, graceful shutdown and a health probe | ✓ |
 | `docs` | mkdocs | <img src="assets/icons/mkdocs.svg" width="18" height="18" alt="mkdocs"> MkDocs Material | [`material`](projects/docs/mkdocs/material) | MkDocs Material site | ✓ |
 |  | <img src="assets/icons/markdown.svg" width="18" height="18" alt="markdown"> markdown | <img src="assets/icons/markdown.svg" width="18" height="18" alt="markdown"> Markdown | [`knowledge`](projects/docs/markdown/knowledge) | Markdown pages + `AGENTS.md`/`CLAUDE.md` + an example agent skill; checks links and format, no build | ✓ |
 | `plugin` | chrome | <img src="assets/icons/chrome.svg" width="18" height="18" alt="chrome"> Manifest V3 | [`vanilla`](projects/plugin/chrome/vanilla) | Chrome extension, no bundler | ✓ |
@@ -90,6 +91,7 @@ The contract a template honours so the platform can build, check and run every p
 | `cli` | a root command with subcommands and a `version` command that prints version, commit and build date, injected by ldflags at release time (never written in source); a release config that builds linux, darwin and windows on amd64 and arm64, packs archives, writes checksums and a changelog (`.goreleaser.yaml`); with `ci = "github"` a `release.yml` that runs it on `v*` tags — the platform releases by tagging, other hosts keep the config and run it from their pipeline; unit tests per command, an install section in the README (download, verify, `go install`) | `check.sh`, `goreleaser check` |
 | `automation` | an entrypoint the scheduler calls (`python -m app`, a `main`), one module per task, tests per task, no long-lived server | `check.sh` |
 | `job` | an entrypoint that runs once and exits with a status code (`python -m app`), logs to stdout, config from the environment, tests per task; no server | `check.sh` |
+| `worker` | a long-running consumer (`python -m app`): reads a queue through a pluggable backend, dispatches to named handlers, finishes the in-flight message and exits `0` on `SIGTERM`/`SIGINT`, answers `GET /health` on `$PORT`, config from the environment, a `Dockerfile`, tests for the loop, the backends and the shutdown | `check.sh`, the health probe on `/health` |
 | `docs` | `docs/` of Markdown pages; with `mkdocs.yml` it builds with `mkdocs build --strict` (`mkdocs/material`), without it the language's checks run (`markdown/knowledge`: Prettier format + remark link check through npm) | `check.sh` (docs type) |
 | `plugin` | the host's manifest and build, tests where the host allows them | `check.sh` |
 | `mobile` | an Expo app (`app.json` with name, slug, scheme and bundle id; `eas.json` with development, preview and production profiles, no secrets), at least two screens, tests that render them and the navigation between them, `npm run lint` covering eslint, Prettier and `tsc --noEmit`; no native folders committed | `check.sh` (`npm run lint`, `npm test`), `npx expo-doctor` |
@@ -133,7 +135,7 @@ eval "$(./services/postgres/link)"
 ```
 templates/
 ├── index.json            the catalog: types, stacks, projects, clouds, services — read by the CLI, the API and the web app
-├── projects/             <type>/<stack>/<template> — 38 templates, see the catalog above
+├── projects/             <type>/<stack>/<template> — 39 templates, see the catalog above
 │   └── _shared/          CI files, hook and AGENTS.md head copied into every template (scripts/shared.py)
 ├── cloud/                aws/amplify · docker (aws/lambda comes with its plugin)
 ├── service/              postgres
