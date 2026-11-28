@@ -31,6 +31,7 @@ IMAGES = {
     "php": "composer:2",
     "rust": "rust:{{ cookiecutter._rust_version }}",
     "csharp": "mcr.microsoft.com/dotnet/sdk:{{ cookiecutter._dotnet_version }}",
+    "elixir": "elixir:{{ cookiecutter._elixir_version }}",
 }
 
 ECOSYSTEMS = {
@@ -42,6 +43,7 @@ ECOSYSTEMS = {
     "php": "composer",
     "rust": "cargo",
     "csharp": "nuget",
+    "elixir": "mix",
 }
 
 TYPE_DEPENDABOT = {
