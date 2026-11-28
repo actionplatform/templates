@@ -1,0 +1,6 @@
+{
+  "sdk": {
+    "version": "{{ cookiecutter._dotnet_version }}.100",
+    "rollForward": "latestFeature"
+  }
+}

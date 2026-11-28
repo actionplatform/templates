@@ -134,6 +134,11 @@
       "id": "tauri",
       "label": "Tauri",
       "icon": "assets/icons/tauri.svg"
+    },
+    {
+      "id": "csharp",
+      "label": "C#",
+      "icon": "assets/icons/csharp.svg"
     }
   ],
   "projects": [
@@ -275,6 +280,20 @@
       "icons": {
         "language": "assets/icons/rust.svg",
         "framework": "assets/icons/rust.svg"
+      }
+    },
+    {
+      "id": "web/csharp/aspnet",
+      "type": "web",
+      "stack": "csharp",
+      "template": "aspnet",
+      "framework": "ASP.NET Core",
+      "language": "csharp",
+      "description": "ASP.NET Core Minimal API (.NET 9) + xUnit",
+      "default": true,
+      "icons": {
+        "language": "assets/icons/csharp.svg",
+        "framework": "assets/icons/dotnet.svg"
       }
     },
     {
