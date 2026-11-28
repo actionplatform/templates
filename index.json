@@ -292,6 +292,20 @@
       }
     },
     {
+      "id": "web/php/slim",
+      "type": "web",
+      "stack": "php",
+      "template": "slim",
+      "framework": "Slim",
+      "language": "php",
+      "description": "Slim 4 + PHPUnit + SQLite",
+      "default": false,
+      "icons": {
+        "language": "assets/icons/php.svg",
+        "framework": "assets/icons/php.svg"
+      }
+    },
+    {
       "id": "web/go/gin",
       "type": "web",
       "stack": "go",
