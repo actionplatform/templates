@@ -434,6 +434,20 @@
       "icons": {
         "language": "assets/icons/nodejs.svg",
         "framework": "assets/icons/hono.svg"
+        }
+      },
+      {
+      "id": "web/node/express",
+      "type": "web",
+      "stack": "node",
+      "template": "express",
+      "framework": "Express",
+      "language": "node",
+      "description": "Express 5 API with TypeScript and Vitest",
+      "default": false,
+      "icons": {
+        "language": "assets/icons/nodejs.svg",
+        "framework": "assets/icons/express.svg"
       }
     },
     {
