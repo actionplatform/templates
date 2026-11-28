@@ -1,12 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 
 import { AppInfo, appInfo, greet } from "./api";
-
-export const PROJECT = {
-  name: "{{ cookiecutter.project_name }}",
-  description: "{{ cookiecutter.description }}",
-  docsUrl: "https://{{ cookiecutter.__domain }}/{{ cookiecutter.__owner }}/{{ cookiecutter.project_slug }}#readme",
-};
+import PROJECT from "./project.json";
 
 export function App() {
   const [info, setInfo] = useState<AppInfo | null>(null);

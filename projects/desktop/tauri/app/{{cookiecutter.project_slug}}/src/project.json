@@ -1,0 +1,5 @@
+{
+  "name": {{ cookiecutter.project_name|tojson }},
+  "description": {{ cookiecutter.description|tojson }},
+  "docsUrl": {{ ('https://' ~ cookiecutter.__domain ~ '/' ~ cookiecutter.__owner ~ '/' ~ cookiecutter.project_slug ~ '#readme')|tojson }}
+}
