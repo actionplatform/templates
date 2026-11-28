@@ -11,8 +11,8 @@ jobs:
   sam-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: aws-actions/setup-sam@v2
+      - uses: actions/checkout@v7
+      - uses: aws-actions/setup-sam@v3
         with:
           use-installer: true
       - run: sam validate --lint --region us-east-1

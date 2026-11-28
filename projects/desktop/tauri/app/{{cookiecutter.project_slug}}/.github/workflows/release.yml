@@ -24,12 +24,12 @@ jobs:
             args: ""
     runs-on: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           rustflags: ""
           cache-workspaces: src-tauri
@@ -44,7 +44,7 @@ jobs:
         run: |
           node -e "const fs = require('node:fs'); const file = 'src-tauri/Cargo.toml'; const version = process.env.GITHUB_REF_NAME.slice(1); fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/^version = .*/m, 'version = \"' + version + '\"'));"
       - run: npm ci
-      - uses: tauri-apps/tauri-action@v0
+      - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
