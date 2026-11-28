@@ -480,6 +480,20 @@
       }
     },
     {
+      "id": "web/node/nextjs",
+      "type": "web",
+      "stack": "node",
+      "template": "nextjs",
+      "framework": "Next.js",
+      "language": "node",
+      "description": "Next.js 15 App Router with TypeScript and Vitest",
+      "default": false,
+      "icons": {
+        "language": "assets/icons/nodejs.svg",
+        "framework": "assets/icons/nextjs.svg"
+      }
+    },
+    {
       "id": "library/python/poetry",
       "type": "library",
       "stack": "python",
