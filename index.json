@@ -154,6 +154,11 @@
       "id": "elixir",
       "label": "Elixir",
       "icon": "assets/icons/elixir.svg"
+    },
+    {
+      "id": "scala",
+      "label": "Scala",
+      "icon": "assets/icons/scala.svg"
     }
   ],
   "projects": [
@@ -827,6 +832,20 @@
       "icons": {
         "language": "assets/icons/elixir.svg",
         "framework": "assets/icons/phoenix.svg"
+      }
+    },
+    {
+      "id": "web/scala/http4s",
+      "type": "web",
+      "stack": "scala",
+      "template": "http4s",
+      "framework": "http4s",
+      "language": "scala",
+      "description": "http4s + cats-effect + munit",
+      "default": true,
+      "icons": {
+        "language": "assets/icons/scala.svg",
+        "framework": "assets/icons/http4s.svg"
       }
     }
   ],

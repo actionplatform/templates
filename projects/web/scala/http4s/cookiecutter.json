@@ -1,0 +1,39 @@
+{
+  "project_name": "My Project",
+  "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
+  "description": "http4s + cats-effect",
+  "author": "",
+  "github_owner": "",
+  "source_host": [
+    "github",
+    "gitlab",
+    "bitbucket"
+  ],
+  "license": [
+    "none",
+    "mit",
+    "apache-2.0"
+  ],
+  "__owner": "{{ cookiecutter.github_owner or 'example' }}",
+  "__domain": "{{ {'gitlab': 'gitlab.com', 'bitbucket': 'bitbucket.org'}.get(cookiecutter.source_host, 'github.com') }}",
+  "__spdx": "{{ {'mit': 'MIT', 'apache-2.0': 'Apache-2.0'}.get(cookiecutter.license, '') }}",
+  "package_name": "{{ cookiecutter.project_slug|replace('-', '_') }}",
+  "ci": [
+    "github",
+    "gitlab",
+    "jenkins",
+    "bitbucket"
+  ],
+  "_type": "web",
+  "_stack": "scala",
+  "_language": "scala",
+  "_variant": "http4s",
+  "_copy_without_render": [
+    ".github",
+    "build.sbt.lock"
+  ],
+  "_java_version": "21",
+  "_scala_version": "3.3.6",
+  "_sbt_version": "1.11.7",
+  "_sbt_image_tag": "eclipse-temurin-21.0.13_9_1.13.1_3.3.9"
+}
