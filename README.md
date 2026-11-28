@@ -95,6 +95,8 @@ The contract a template honours so the platform can build, check and run every p
 | `job` | an entrypoint that runs once and exits with a status code (`python -m app`), logs to stdout, config from the environment, tests per task; no server | `check.sh` |
 | `worker` | a long-running consumer (`python -m app`): reads a queue through a pluggable backend, dispatches to named handlers, finishes the in-flight message and exits `0` on `SIGTERM`/`SIGINT`, answers `GET /health` on `$PORT`, config from the environment, a `Dockerfile`, tests for the loop, the backends and the shutdown | `check.sh`, the health probe on `/health` |
 | `docs` | `docs/` of Markdown pages; with `mkdocs.yml` it builds with `mkdocs build --strict` (`mkdocs/material`), without it the language's checks run (`markdown/knowledge`: Prettier format + remark link check through npm) | `check.sh` (docs type) |
+| `static` | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/astro.svg" width="18" height="18" alt="astro"> Astro | [`site`](projects/static/astro/site) | Astro landing page + blog content collection, Vitest, nginx image | ✓ |
+| `static` | `npm run build` writes the site to `dist/` (plain files, no server needed); an optional `Dockerfile` serves `dist/` with nginx on `$PORT` and answers `GET /health` with `200`; tests for the code behind the pages | `check.sh` |
 | `plugin` | the host's manifest and build, tests where the host allows them | `check.sh` |
 | `mobile` | an Expo app (`app.json` with name, slug, scheme and bundle id; `eas.json` with development, preview and production profiles, no secrets), at least two screens, tests that render them and the navigation between them, `npm run lint` covering eslint, Prettier and `tsc --noEmit`; no native folders committed | `check.sh` (`npm run lint`, `npm test`), `npx expo-doctor` |
 | `desktop` | a Rust backend with at least one `#[tauri::command]` and `cargo test`s, a frontend that calls it through a single typed wrapper and Vitest tests with `@tauri-apps/api` mocked, both lockfiles (`package-lock.json`, `src-tauri/Cargo.lock`), `.github/workflows/release.yml` that builds the macOS, Linux and Windows bundles with `tauri-action` on a `v*` tag using only `GITHUB_TOKEN` (signing secrets optional); `check.sh` runs the npm side, the Rust side (`fmt`, `clippy`, `test`) runs in `rust.yml` because it needs the Tauri system libraries | `check.sh`, `rust.yml` |
@@ -137,7 +139,7 @@ eval "$(./services/postgres/link)"
 ```
 templates/
 ├── index.json            the catalog: types, stacks, projects, clouds, services — read by the CLI, the API and the web app
-├── projects/             <type>/<stack>/<template> — 39 templates, see the catalog above
+├── projects/             <type>/<stack>/<template> — 43 templates, see the catalog above
 │   └── _shared/          CI files, hook and AGENTS.md head copied into every template (scripts/shared.py)
 ├── cloud/                aws/amplify · docker (aws/lambda comes with its plugin)
 ├── service/              postgres
