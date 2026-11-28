@@ -1,0 +1,86 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /projects/_shared
+      - /projects/cli/go/cobra/*
+      - /projects/desktop/tauri/app/*
+      - /projects/job/python/lambda/*
+      - /cloud/aws/amplify/*
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /projects/desktop/tauri/app/*
+      - /projects/docs/markdown/knowledge/*
+      - /projects/library/node/npm/*
+      - /projects/mobile/expo/app/*
+      - /projects/plugin/chrome/vanilla/*
+      - /projects/static/astro/site/*
+      - /projects/web/node/express/*
+      - /projects/web/node/fastify/*
+      - /projects/web/node/hono/*
+      - /projects/web/node/nestjs/*
+      - /projects/web/node/nextjs/*
+      - /projects/web/node/react-vite/*
+      - /projects/web/node/react/*
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: composer
+    directories:
+      - /projects/library/php/composer/*
+      - /projects/plugin/wordpress/basic/*
+      - /projects/web/php/laravel/*
+      - /projects/web/php/slim/*
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: maven
+    directories:
+      - /projects/library/java/maven/*
+      - /projects/web/java/quarkus/*
+      - /projects/web/java/spring/*
+      - /projects/web/kotlin/spring/*
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: nuget
+    directories:
+      - /projects/web/csharp/aspnet/*/src/App
+      - /projects/web/csharp/aspnet/*/tests/App.Tests
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
