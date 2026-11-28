@@ -30,6 +30,7 @@ IMAGES = {
     "ruby": "ruby:{{ cookiecutter._ruby_version }}",
     "php": "composer:2",
     "rust": "rust:{{ cookiecutter._rust_version }}",
+    "csharp": "mcr.microsoft.com/dotnet/sdk:{{ cookiecutter._dotnet_version }}",
 }
 
 ECOSYSTEMS = {
@@ -40,6 +41,7 @@ ECOSYSTEMS = {
     "ruby": "bundler",
     "php": "composer",
     "rust": "cargo",
+    "csharp": "nuget",
 }
 
 TYPE_DEPENDABOT = {

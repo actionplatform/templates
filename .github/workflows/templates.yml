@@ -108,6 +108,10 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - if: matrix.template.language == 'csharp'
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "9.0.x"
       - if: matrix.template.language == 'elixir'
         uses: erlef/setup-beam@v1
         with:
