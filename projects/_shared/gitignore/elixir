@@ -1,0 +1,8 @@
+
+# Elixir
+_build/
+deps/
+*.ez
+erl_crash.dump
+cover/
+.elixir_ls/

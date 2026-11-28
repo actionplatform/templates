@@ -149,6 +149,11 @@
       "id": "astro",
       "label": "Astro",
       "icon": "assets/icons/astro.svg"
+    },
+    {
+      "id": "elixir",
+      "label": "Elixir",
+      "icon": "assets/icons/elixir.svg"
     }
   ],
   "projects": [
@@ -220,9 +225,9 @@
       "icons": {
         "language": "assets/icons/python.svg",
         "framework": "assets/icons/django.svg"
-        }
-      },
-      {
+      }
+    },
+    {
       "id": "web/python/flask",
       "type": "web",
       "stack": "python",
@@ -444,9 +449,9 @@
       "icons": {
         "language": "assets/icons/nodejs.svg",
         "framework": "assets/icons/nestjs.svg"
-        }
-      },
-      {
+      }
+    },
+    {
       "id": "web/node/hono",
       "type": "web",
       "stack": "node",
@@ -458,9 +463,9 @@
       "icons": {
         "language": "assets/icons/nodejs.svg",
         "framework": "assets/icons/hono.svg"
-        }
-      },
-      {
+      }
+    },
+    {
       "id": "web/node/express",
       "type": "web",
       "stack": "node",
@@ -780,6 +785,20 @@
       "icons": {
         "language": null,
         "framework": null
+      }
+    },
+    {
+      "id": "web/elixir/phoenix",
+      "type": "web",
+      "stack": "elixir",
+      "template": "phoenix",
+      "framework": "Phoenix",
+      "language": "elixir",
+      "description": "Phoenix API + ExUnit + Credo",
+      "default": true,
+      "icons": {
+        "language": "assets/icons/elixir.svg",
+        "framework": "assets/icons/phoenix.svg"
       }
     }
   ],
