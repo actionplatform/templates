@@ -298,6 +298,20 @@
       }
     },
     {
+      "id": "web/ruby/rails",
+      "type": "web",
+      "stack": "ruby",
+      "template": "rails",
+      "framework": "Rails",
+      "language": "ruby",
+      "description": "Rails 8 API + SQLite + RSpec",
+      "default": false,
+      "icons": {
+        "language": "assets/icons/ruby.svg",
+        "framework": "assets/icons/rails.svg"
+      }
+    },
+    {
       "id": "web/rust/axum",
       "type": "web",
       "stack": "rust",

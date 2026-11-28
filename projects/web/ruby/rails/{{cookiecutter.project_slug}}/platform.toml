@@ -1,0 +1,21 @@
+[project]
+name = "{{ cookiecutter.project_slug }}"
+type = "web"
+stack = "ruby"
+template = "rails"
+ci = "{{ cookiecutter.ci }}"
+language = "ruby"
+
+{% if cookiecutter.github_owner %}[source_host]
+kind = "{{ cookiecutter.source_host }}"
+repo = "{{ cookiecutter.github_owner }}/{{ cookiecutter.project_slug }}"
+{% endif %}
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[build]
+start = "bin/rails server -b 0.0.0.0 -p ${PORT:-8000}"
+
+[gitflow.protection]
+enforce = true
