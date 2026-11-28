@@ -17,7 +17,7 @@ pytest = "^9.2.0"
 pytest-django = "^4.14.0"
 
 [tool.poetry.group.code-quality.dependencies]
-ruff = "^0.16.0"
+ruff = "^0.17.0"
 
 [tool.ruff]
 extend = ".code_quality/ruff.toml"
