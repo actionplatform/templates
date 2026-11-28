@@ -3,7 +3,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { App, PROJECT } from "../src/App";
+import { App } from "../src/App";
+import PROJECT from "../src/project.json";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 
