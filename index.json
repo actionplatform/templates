@@ -354,6 +354,20 @@
       "icons": {
         "language": "assets/icons/nodejs.svg",
         "framework": "assets/icons/nestjs.svg"
+        }
+      },
+      {
+      "id": "web/node/hono",
+      "type": "web",
+      "stack": "node",
+      "template": "hono",
+      "framework": "Hono",
+      "language": "node",
+      "description": "Hono API on Node with TypeScript and Vitest",
+      "default": false,
+      "icons": {
+        "language": "assets/icons/nodejs.svg",
+        "framework": "assets/icons/hono.svg"
       }
     },
     {
