@@ -27,4 +27,13 @@ aws iam create-role --role-name {{ cookiecutter.project_slug }}-deploy --assume-
 aws iam put-role-policy --role-name {{ cookiecutter.project_slug }}-deploy --policy-name deploy --policy-document file://requirements/policy.json
 ```
 
+PowerShell:
+
+```powershell
+$account = aws sts get-caller-identity --query Account --output text
+Get-ChildItem requirements/*.json | ForEach-Object { (Get-Content $_ -Raw) -replace 'AMPLIFY_APP_ID', '<app id>' -replace 'ACCOUNT_ID', $account | Set-Content $_ -NoNewline }
+aws iam create-role --role-name {{ cookiecutter.project_slug }}-deploy --assume-role-policy-document file://requirements/trust.json
+aws iam put-role-policy --role-name {{ cookiecutter.project_slug }}-deploy --policy-name deploy --policy-document file://requirements/policy.json
+```
+
 `trust.json` trusts GitHub OIDC for this repo only. Put the role ARN in the `AWS_DEPLOY_ROLE_ARN` secret.
