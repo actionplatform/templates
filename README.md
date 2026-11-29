@@ -137,12 +137,12 @@ Every type: `platform.toml`, `LAST_VERSION = 0.0.0`, `.code_quality/` with the l
 
 ## Clouds
 
-Under `cloud/`, deploy overlays applied **on top** of a generated project. Projects stay cloud-agnostic; the overlay adds only deploy files and sets `[deploy] target` in `platform.toml`. The contract every `web` project honours — **serve HTTP on `$PORT`** — is what lets one overlay deploy every language: the build is `ap-build package` (from [images-base](https://github.com/actionplatform/images-base)), no per-language files.
+Under `cloud/`, deploy overlays applied **on top** of a generated project. Projects stay cloud-agnostic; the overlay adds only deploy files and sets its deploy target in `platform.toml`. The contract every `web` project honours — **serve HTTP on `$PORT`** — is what lets one overlay deploy every language: the build is `ap-build package` (from [images-base](https://github.com/actionplatform/images-base)), no per-language files.
 
 | Cloud | Types | Languages | Adds |
 |---|---|---|---|
 | <img src="assets/icons/aws.svg" width="18" height="18" alt="aws"> [`aws/amplify`](cloud/aws/amplify) | web | node | `amplify.yml`, `customHttp.yml`, deploy workflow (start job + wait) |
-| <img src="assets/icons/docker.svg" width="18" height="18" alt="docker"> [`docker`](cloud/docker) | web | python, node, go, java, kotlin, ruby, php, rust, csharp | `Dockerfile` (build image → runtime image), `docker-compose.yml`, `.dockerignore` |
+| <img src="assets/icons/docker.svg" width="18" height="18" alt="docker"> [`docker`](cloud/docker) | web | python, node, go, java, kotlin, ruby, php, rust, csharp | `Dockerfile` (build image → runtime image), `docker-compose.yml`, `.dockerignore`, publish workflow (build + push to GHCR, dispatched on the release tag) |
 
 `aws/lambda` is for `web` projects: it runs the app as an HTTP server behind the Lambda Web Adapter. A job that is itself a Lambda handler (EventBridge schedule, SQS) is its own template, [`job/python/lambda`](projects/job/python/lambda), with a SAM `template.yaml` and no overlay.
 
