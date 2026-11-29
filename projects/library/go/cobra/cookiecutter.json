@@ -32,5 +32,6 @@
     ".github",
     "go.sum"
   ],
-  "_go_version": "1.27"
+  "_go_version": "1.27",
+  "_go_floor": "1.21"
 }

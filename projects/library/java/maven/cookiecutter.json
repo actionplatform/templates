@@ -33,5 +33,6 @@
   "_copy_without_render": [
     ".github"
   ],
-  "_java_version": "25"
+  "_java_version": "25",
+  "_java_floor": "17"
 }
