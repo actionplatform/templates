@@ -13,7 +13,7 @@ module.exports = (env) => {
     entry: "./src/index.js",
     output: {
       publicPath: "/",
-      path: path.resolve(__dirname, "build"),
+      path: path.resolve(__dirname, "dist"),
       filename: isProduction ? "[name].[contenthash:8].js" : "[name].js",
       chunkFilename: isProduction ? "[name].[contenthash:8].chunk.js" : "[name].chunk.js",
       clean: true,

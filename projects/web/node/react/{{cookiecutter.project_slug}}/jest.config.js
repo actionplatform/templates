@@ -16,5 +16,5 @@ module.exports = {
   transformIgnorePatterns: ["/node_modules/(?!(react-router|react-router-dom)/)"],
   testMatch: ["**/__tests__/**/*.[jt]s?(x)", "**/?(*.)+(spec|test).[jt]s?(x)"],
   collectCoverageFrom: ["src/**/*.{js,jsx}", "!src/**/*.test.{js,jsx}", "!src/index.js"],
-  coveragePathIgnorePatterns: ["/node_modules/", "/build/"],
+  coveragePathIgnorePatterns: ["/node_modules/", "/dist/"],
 };
