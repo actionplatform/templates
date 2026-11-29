@@ -13,6 +13,9 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "swift-actions/setup-swift"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directories:
       - /projects/desktop/tauri/app/*
@@ -28,22 +31,6 @@ updates:
       - /projects/web/node/nextjs/*
       - /projects/web/node/react-vite/*
       - /projects/web/node/react/*
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    groups:
-      dependencies:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-  - package-ecosystem: composer
-    directories:
-      - /projects/library/php/composer/*
-      - /projects/plugin/wordpress/basic/*
-      - /projects/web/php/laravel/*
-      - /projects/web/php/slim/*
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
