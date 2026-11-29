@@ -5,11 +5,11 @@
 
 Shared: the four GitHub workflows and `dependabot.yml` (`__ECOSYSTEM__` becomes the language's
 package ecosystem), `.gitlab-ci.yml`, `Jenkinsfile` and `bitbucket-pipelines.yml` (`__IMAGE__`
-becomes the language's CI image), the post-generation hook, `.editorconfig`, `LICENSE`,
+becomes the language's CI image), the post-generation hook, `.editorconfig`, `.gitattributes`, `LICENSE`,
 `.gitignore` (`gitignore/common` + `gitignore/<language>`), `publish.yml` for the `library` type
 (the workflow the platform dispatches with `version` and `registry`), and the head of `AGENTS.md` —
 everything from `## Commits` to before `## Layout`, which each template writes itself.
-The `empty` template gets `.editorconfig` and the common `.gitignore` only."""
+The `empty` template gets `.editorconfig`, `.gitattributes` and the common `.gitignore` only."""
 
 from __future__ import annotations
 
@@ -86,7 +86,10 @@ def expected(template: Path) -> dict[Path, str]:
     data = json.loads((template / "cookiecutter.json").read_text())
     language = data.get("_language")
     stack = data.get("_stack")
-    files = {template / SLUG / ".editorconfig": (SHARED / ".editorconfig").read_text()}
+    files = {
+        template / SLUG / ".editorconfig": (SHARED / ".editorconfig").read_text(),
+        template / SLUG / ".gitattributes": (SHARED / ".gitattributes").read_text(),
+    }
     gitignore = (SHARED / "gitignore" / "common").read_text()
 
     if not language:
