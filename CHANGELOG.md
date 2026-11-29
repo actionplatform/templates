@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.12.0 — 2026-11-29
+
+### Features
+- **docker:** PHP, Rust and C# in the docker overlay: `build-<language>` runs `ap-build package` and `runtime-<language>` runs `/app/bootstrap` on port 8000 (PHP 8.5, Rust 1.90, .NET 10.0) (#184)
+
 ## v0.11.2 — 2026-11-29
 
 ### Features
