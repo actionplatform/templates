@@ -12,7 +12,7 @@ Overlay `cloud/aws/amplify`. Amplify builds the app from the repo on every push 
 ## Files
 
 ```
-amplify.yml        # build spec: npm ci, lint, test, build → build/
+amplify.yml        # build spec: npm ci, lint, test, build → dist/
 customHttp.yml     # security headers
 .github/workflows/deploy.yml
 ```
