@@ -159,6 +159,11 @@
       "id": "scala",
       "label": "Scala",
       "icon": "assets/icons/scala.svg"
+    },
+    {
+      "id": "swift",
+      "label": "Swift",
+      "icon": "assets/icons/swift.svg"
     }
   ],
   "projects": [
@@ -846,6 +851,20 @@
       "icons": {
         "language": "assets/icons/scala.svg",
         "framework": "assets/icons/http4s.svg"
+      }
+    },
+    {
+      "id": "web/swift/vapor",
+      "type": "web",
+      "stack": "swift",
+      "template": "vapor",
+      "framework": "Vapor",
+      "language": "swift",
+      "description": "Vapor 4 + XCTVapor",
+      "default": true,
+      "icons": {
+        "language": "assets/icons/swift.svg",
+        "framework": "assets/icons/vapor.svg"
       }
     }
   ],
