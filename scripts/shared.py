@@ -32,6 +32,8 @@ IMAGES = {
     "rust": "rust:{{ cookiecutter._rust_version }}",
     "csharp": "mcr.microsoft.com/dotnet/sdk:{{ cookiecutter._dotnet_version }}",
     "elixir": "elixir:{{ cookiecutter._elixir_version }}",
+    "swift": "swift:{{ cookiecutter._swift_version }}",
+    "scala": "sbtscala/scala-sbt:{{ cookiecutter._sbt_image_tag }}",
 }
 
 ECOSYSTEMS = {
@@ -44,6 +46,12 @@ ECOSYSTEMS = {
     "rust": "cargo",
     "csharp": "nuget",
     "elixir": "mix",
+    "swift": "swift",
+    "scala": "sbt",
+}
+
+RUNNERS = {
+    "swift": "ubuntu-24.04",
 }
 
 TYPE_DEPENDABOT = {
@@ -102,6 +110,9 @@ def expected(template: Path) -> dict[Path, str]:
             .replace("__IMAGE__", IMAGES[language])
             .replace("__ECOSYSTEM__", ECOSYSTEMS[language])
         )
+        if rel == ".github/workflows/code-quality.yml" and language in RUNNERS:
+            text = text.replace("runs-on: ubuntu-latest", f"runs-on: {RUNNERS[language]}")
+
         if rel == ".github/dependabot.yml":
             text += dependabot_extra(data.get("_type"))
 
