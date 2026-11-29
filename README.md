@@ -210,6 +210,12 @@ enforce = true
 
 which tells the platform to protect `main`, `master` and `develop` on the code host: no direct push, no force push, no deletion, merges only through a pull request whose checks pass. `branches` is optional and omitted, so the protected branches follow the project's git-flow. Run `action-platform install` once per clone for the local hooks.
 
+### Dependabot on this repository
+
+`.github/dependabot.yml` keeps the templates current, weekly. GitHub Actions (this repository's workflows, `projects/_shared`, and the templates with their own workflows) are grouped into one pull request, majors included. `npm`, `composer`, `maven` and `nuget` cover every template manifest under `projects/` and group minor and patch updates, ignoring majors. Directories use `*` for the `{{cookiecutter.project_slug}}` segment because `{{` is glob syntax.
+
+Dependabot reads the manifests as they are in the repository, so the ones that are not valid until rendered cannot be watched: `pip` (`pyproject.toml`), `cargo` (`Cargo.toml`), `gomod` (`go.mod`), `bundler` (`Gemfile`) and `mix` (`mix.exs`) hold Jinja and fail to parse. Those templates are updated by hand and the generated project gets its own `dependabot.yml`. A Dependabot pull request touching `projects/_shared` or a manifest needs `python scripts/shared.py --write` and a regenerated lockfile (see Conventions) before it passes.
+
 ## Shared files
 
 `projects/_shared/` is the single source of what every template carries unchanged: the four GitHub workflows and `dependabot.yml` (`__ECOSYSTEM__` becomes the language's package ecosystem), `.gitlab-ci.yml`, `Jenkinsfile` and `bitbucket-pipelines.yml` (`__IMAGE__` becomes the language's CI image), the post-generation hook (which also drops `LICENSE` when `license` is `none`), `.editorconfig`, `LICENSE` (MIT or Apache-2.0 by `license`, author and year rendered), `.gitignore` (`gitignore/common` + `gitignore/<language>`) and the head of `AGENTS.md` (Commits and Branches — each template writes Layout onwards). `empty` gets `.editorconfig` and the common `.gitignore`. Edit them there, then:
