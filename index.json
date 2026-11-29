@@ -892,7 +892,10 @@
         "go",
         "java",
         "kotlin",
-        "ruby"
+        "ruby",
+        "php",
+        "rust",
+        "csharp"
       ],
       "icon": "assets/icons/docker.svg"
     }

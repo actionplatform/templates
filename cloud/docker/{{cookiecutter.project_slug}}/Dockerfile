@@ -1,7 +1,7 @@
 # Two stages, the same shape for every language: the build image assembles the app with ap-build,
 # the runtime image runs it. The app serves HTTP on $PORT.
 {%- set lang = "java" if cookiecutter.language in ["java", "kotlin"] else cookiecutter.language %}
-{%- set version = {"python": "3.14", "node": "26", "go": "1.27", "java": "25", "ruby": "4.0"}[lang] %}
+{%- set version = {"python": "3.14", "node": "26", "go": "1.27", "java": "25", "ruby": "4.0", "php": "8.5", "rust": "1.90", "csharp": "10.0"}[lang] %}
 {%- set arg = lang|upper ~ "_VERSION" %}
 # The language version: every build/runtime image exists per version (see actionplatform/images-base versions.json).
 ARG {{ arg }}={{ version }}
@@ -20,7 +20,7 @@ ENV PYTHONPATH=/app
 CMD ["-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 {%- elif cookiecutter.language == "node" %}
 CMD ["dist/server.js"]
-{%- elif cookiecutter.language == "go" %}
+{%- elif cookiecutter.language in ["go", "php", "rust", "csharp"] %}
 ENTRYPOINT ["/app/bootstrap"]
 {%- elif cookiecutter.language == "ruby" %}
 CMD ["bundle", "exec", "rackup", "-s", "webrick", "-o", "0.0.0.0", "-p", "8000"]
