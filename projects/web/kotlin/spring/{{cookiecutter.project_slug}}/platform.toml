@@ -4,7 +4,7 @@ type = "web"
 stack = "kotlin"
 template = "spring"
 ci = "{{ cookiecutter.ci }}"
-language = "java"
+language = "kotlin"
 
 {% if cookiecutter.github_owner %}[source_host]
 kind = "{{ cookiecutter.source_host }}"
