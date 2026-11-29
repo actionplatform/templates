@@ -142,7 +142,7 @@ Under `cloud/`, deploy overlays applied **on top** of a generated project. Proje
 | Cloud | Types | Languages | Adds |
 |---|---|---|---|
 | <img src="assets/icons/aws.svg" width="18" height="18" alt="aws"> [`aws/amplify`](cloud/aws/amplify) | web | node | `amplify.yml`, `customHttp.yml`, deploy workflow (start job + wait) |
-| <img src="assets/icons/docker.svg" width="18" height="18" alt="docker"> [`docker`](cloud/docker) | web | python, node, go, java, kotlin, ruby | `Dockerfile` (build image → runtime image), `docker-compose.yml`, `.dockerignore` |
+| <img src="assets/icons/docker.svg" width="18" height="18" alt="docker"> [`docker`](cloud/docker) | web | python, node, go, java, kotlin, ruby, php, rust, csharp | `Dockerfile` (build image → runtime image), `docker-compose.yml`, `.dockerignore` |
 
 `aws/lambda` is for `web` projects: it runs the app as an HTTP server behind the Lambda Web Adapter. A job that is itself a Lambda handler (EventBridge schedule, SQS) is its own template, [`job/python/lambda`](projects/job/python/lambda), with a SAM `template.yaml` and no overlay.
 
