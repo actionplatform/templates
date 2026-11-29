@@ -1,0 +1,12 @@
+target/
+project/target/
+project/project/
+.bsp/
+.git
+.github
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+*.md
