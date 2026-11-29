@@ -1,10 +1,32 @@
-# Action Platform — Templates
+<p align="center">
+  <img src="https://raw.githubusercontent.com/actionplatform/action-platform/master/docs/assets/icon.svg" alt="Action Platform" width="120">
+</p>
 
-Cookiecutter templates for bootstrapping projects on the Action Platform.
+<h1 align="center">templates</h1>
 
-**Index:** [`index.json`](index.json) (the catalog, machine-readable) · [Usage](#usage) · [Projects](#projects) · [Clouds](#clouds) · [Services](#services) · [Structure](#structure) · [`index.json`](#indexjson) · [CI](#ci) · [Conventions](#conventions)
+<p align="center">
+  <strong>The catalog Action Platform scaffolds from: cookiecutter templates for every stack, with tests, lint and CI that pass on the first commit.</strong>
+</p>
 
-## Usage
+<p align="center">
+  <a href="https://github.com/actionplatform/templates/releases"><img alt="release" src="https://img.shields.io/github/v/release/actionplatform/templates?style=flat-square&logo=github&label=release&color=2ea44f"></a>
+  <a href="https://github.com/actionplatform/templates/actions/workflows/templates.yml"><img alt="templates" src="https://img.shields.io/github/actions/workflow/status/actionplatform/templates/templates.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=templates"></a>
+</p>
+
+---
+
+A new service costs the same week every time: pick a layout, wire lint and tests, write CI for the host you use, pin the toolchain, add the license and agent notes. Then the next project does it slightly differently. **Templates** is the catalog Action Platform scaffolds from: 48 cookiecutter templates across 12 project types and 17 stacks, each one rendered and run through its own install, lint, format and tests in CI before it merges.
+
+## What you get
+
+- **Types and stacks:** `web`, `library`, `cli`, `automation`, `job`, `worker`, `docs`, `static`, `plugin`, `mobile`, `desktop` and `empty`, in Python, Go, Node, Java, Kotlin, Ruby, Rust, C#, PHP, Elixir and more — see [Projects](#projects).
+- **CI for four hosts:** GitHub Actions, GitLab CI, Jenkins and Bitbucket Pipelines, picked with one variable — see [CI](#ci).
+- **Deploy overlays and services:** `aws/amplify`, `docker`, and a `postgres` service — see [Clouds](#clouds) and [Services](#services); `aws/lambda` comes with its [plugin](https://github.com/actionplatform/apx-aws-lambda).
+- **Every template:** `platform.toml`, `.code_quality/` with the linters that run, a pinned toolchain and its lockfile, `LAST_VERSION`, `AGENTS.md`, git-flow checks, and code that passes its own lint, format and tests on the first commit.
+
+**Index:** [`index.json`](index.json) (the catalog, machine-readable) · [Quickstart](#quickstart) · [Projects](#projects) · [Clouds](#clouds) · [Services](#services) · [Structure](#structure) · [`index.json`](#indexjson) · [CI](#ci) · [Conventions](#conventions)
+
+## Quickstart
 
 ```bash
 pipx install cookiecutter
@@ -40,6 +62,7 @@ Under `projects/`, three levels: **type → stack → template**.
 | Type | Language | Framework | Template | Description | Default |
 |---|---|---|---|---|:---:|
 | `web` | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/fastapi.svg" width="18" height="18" alt="fastapi"> FastAPI | [`fastapi`](projects/web/python/fastapi) | FastAPI + uvicorn + pydantic | ✓ |
+|  | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/flask.svg" width="18" height="18" alt="flask"> Flask | [`flask`](projects/web/python/flask) | Flask 3 + gunicorn + pytest |  |
 |  | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/mcp.svg" width="18" height="18" alt="mcp"> FastMCP | [`fastmcp`](projects/web/python/fastmcp) | MCP server over HTTP |  |
 |  | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/graphql.svg" width="18" height="18" alt="graphql"> Strawberry | [`graphql`](projects/web/python/graphql) | Strawberry GraphQL + FastAPI, Dockerfile |  |
 |  | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/mcp.svg" width="18" height="18" alt="mcp"> FastMCP | [`mcp-remote`](projects/web/python/mcp-remote) | Remote MCP server, OAuth bearer auth |  |
@@ -49,6 +72,8 @@ Under `projects/`, three levels: **type → stack → template**.
 |  | <img src="assets/icons/go.svg" width="18" height="18" alt="go"> go | <img src="assets/icons/go.svg" width="18" height="18" alt="go"> gRPC | [`grpc`](projects/web/go/grpc) | gRPC + `grpc.health.v1`, HTTP `/health` on `$PORT` |  |
 |  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/react.svg" width="18" height="18" alt="react"> React | [`react`](projects/web/node/react) | React + webpack + jest | ✓ |
 |  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/fastify.svg" width="18" height="18" alt="fastify"> Fastify | [`fastify`](projects/web/node/fastify) | Fastify + TypeScript + Vitest |  |
+|  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="node"> node | <img src="assets/icons/hono.svg" width="18" height="18" alt="hono"> Hono | [`hono`](projects/web/node/hono) | Hono API on Node with TypeScript and Vitest |  |
+|  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="node"> node | <img src="assets/icons/express.svg" width="18" height="18" alt="express"> Express | [`express`](projects/web/node/express) | Express 5 API with TypeScript and Vitest |  |
 |  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/vite.svg" width="18" height="18" alt="vite"> React + Vite | [`react-vite`](projects/web/node/react-vite) | React + TypeScript + Vite + Vitest |  |
 |  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/nestjs.svg" width="18" height="18" alt="nestjs"> NestJS | [`nestjs`](projects/web/node/nestjs) | NestJS + TypeScript + Jest |  |
 |  | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="node"> node | <img src="assets/icons/nextjs.svg" width="18" height="18" alt="nextjs"> Next.js | [`nextjs`](projects/web/node/nextjs) | Next.js 15 App Router with TypeScript and Vitest |  |
@@ -78,6 +103,7 @@ Under `projects/`, three levels: **type → stack → template**.
 | `worker` | <img src="assets/icons/python.svg" width="18" height="18" alt="python"> python | <img src="assets/icons/redis.svg" width="18" height="18" alt="redis"> Redis | [`queue`](projects/worker/python/queue) | Python queue worker: Redis consumer with handlers, graceful shutdown and a health probe | ✓ |
 | `docs` | mkdocs | <img src="assets/icons/mkdocs.svg" width="18" height="18" alt="mkdocs"> MkDocs Material | [`material`](projects/docs/mkdocs/material) | MkDocs Material site | ✓ |
 |  | <img src="assets/icons/markdown.svg" width="18" height="18" alt="markdown"> markdown | <img src="assets/icons/markdown.svg" width="18" height="18" alt="markdown"> Markdown | [`knowledge`](projects/docs/markdown/knowledge) | Markdown pages + `AGENTS.md`/`CLAUDE.md` + an example agent skill; checks links and format, no build | ✓ |
+| `static` | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/astro.svg" width="18" height="18" alt="astro"> Astro | [`site`](projects/static/astro/site) | Astro landing page + blog content collection, Vitest, nginx image | ✓ |
 | `plugin` | chrome | <img src="assets/icons/chrome.svg" width="18" height="18" alt="chrome"> Manifest V3 | [`vanilla`](projects/plugin/chrome/vanilla) | Chrome extension, no bundler | ✓ |
 |  | wordpress | <img src="assets/icons/wordpress.svg" width="18" height="18" alt="wordpress"> WordPress plugin | [`basic`](projects/plugin/wordpress/basic) | WordPress plugin: Settings API page, WPCS, phpstan, PHPUnit + Brain Monkey, zip build | ✓ |
 | `mobile` | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/expo.svg" width="18" height="18" alt="expo"> Expo | [`app`](projects/mobile/expo/app) | Expo + React Native + TypeScript, expo-router, Jest | ✓ |
@@ -99,7 +125,6 @@ The contract a template honours so the platform can build, check and run every p
 | `job` | an entrypoint that runs once and exits with a status code (`python -m app`), logs to stdout, config from the environment, tests per task; no server | `check.sh` |
 | `worker` | a long-running consumer (`python -m app`): reads a queue through a pluggable backend, dispatches to named handlers, finishes the in-flight message and exits `0` on `SIGTERM`/`SIGINT`, answers `GET /health` on `$PORT`, config from the environment, a `Dockerfile`, tests for the loop, the backends and the shutdown | `check.sh`, the health probe on `/health` |
 | `docs` | `docs/` of Markdown pages; with `mkdocs.yml` it builds with `mkdocs build --strict` (`mkdocs/material`), without it the language's checks run (`markdown/knowledge`: Prettier format + remark link check through npm) | `check.sh` (docs type) |
-| `static` | <img src="assets/icons/nodejs.svg" width="18" height="18" alt="nodejs"> node | <img src="assets/icons/astro.svg" width="18" height="18" alt="astro"> Astro | [`site`](projects/static/astro/site) | Astro landing page + blog content collection, Vitest, nginx image | ✓ |
 | `static` | `npm run build` writes the site to `dist/` (plain files, no server needed); an optional `Dockerfile` serves `dist/` with nginx on `$PORT` and answers `GET /health` with `200`; tests for the code behind the pages | `check.sh` |
 | `plugin` | the host's manifest and build, tests where the host allows them | `check.sh` |
 | `mobile` | an Expo app (`app.json` with name, slug, scheme and bundle id; `eas.json` with development, preview and production profiles, no secrets), at least two screens, tests that render them and the navigation between them, `npm run lint` covering eslint, Prettier and `tsc --noEmit`; no native folders committed | `check.sh` (`npm run lint`, `npm test`), `npx expo-doctor` |
@@ -143,7 +168,7 @@ eval "$(./services/postgres/link)"
 ```
 templates/
 ├── index.json            the catalog: types, stacks, projects, clouds, services — read by the CLI, the API and the web app
-├── projects/             <type>/<stack>/<template> — 46 templates, see the catalog above
+├── projects/             <type>/<stack>/<template> — 48 templates, see the catalog above
 │   └── _shared/          CI files, hook and AGENTS.md head copied into every template (scripts/shared.py)
 ├── cloud/                aws/amplify · docker (aws/lambda comes with its plugin)
 ├── service/              postgres
@@ -244,3 +269,11 @@ python scripts/render.py --list               # the matrix
 - Git-flow and Conventional Commits are enforced by git hooks the CLI installs into `.git/hooks` (`action-platform install`, once per clone; `init`, `branch` and `push` do it too) and by the `gitflow` and `conventional-commit` CI checks on pull requests. Hooks are not versioned in the project.
 - Each stack has exactly one template with `default = true`.
 - Variables are declared in `cookiecutter.json`; keep defaults sensible.
+
+## How it fits in Action Platform
+
+These templates are what [Action Platform](https://github.com/actionplatform/action-platform) scaffolds from: `action-platform init` and the web app's *new app* read [`index.json`](index.json) from this repository, so a merged template shows up without a redeploy. The generated CI calls [ci-scripts](https://github.com/actionplatform/ci-scripts) through [ci-github](https://github.com/actionplatform/ci-github), [ci-gitlab](https://github.com/actionplatform/ci-gitlab), [ci-jenkins](https://github.com/actionplatform/ci-jenkins) and [ci-bitbucket](https://github.com/actionplatform/ci-bitbucket); the build and runtime images are [images-base](https://github.com/actionplatform/images-base). Your organization can also add any git repository of its own as a template source, next to this one.
+
+## Contributing
+
+Read [CONTRIBUTING.md](https://github.com/actionplatform/action-platform/blob/master/CONTRIBUTING.md) in the main repository first — git-flow branches, Conventional Commits, one pull request per change. A new template is accepted when it meets its row of the contract above and passes `scripts/render.py` and its own checks in CI. Vulnerabilities go through [SECURITY.md](https://github.com/actionplatform/action-platform/blob/master/SECURITY.md), never through a public issue.
