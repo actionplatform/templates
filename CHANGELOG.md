@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.2 — 2026-11-29
+
+### Features
+- **templates:** add web/swift/vapor (#139)
+
+### Bug Fixes
+- **library:** Node floor 22 in library/node/npm, Node 20 is end of life (#180) (#181)
+
 ## v0.11.1 — 2026-11-29
 
 ### Bug Fixes
