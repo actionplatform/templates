@@ -1,3 +1,9 @@
+## v0.12.1 — 2026-11-29
+
+### Bug Fixes
+- **react:** build into `dist` so ap-build packages the bundle; webpack wrote `build/`, so every page 404ed on aws/lambda while the readiness check passed. The Amplify build spec now publishes `dist` too (#188)
+- **amplify:** aws/amplify is excluded for the Node servers (express, fastify, nestjs, hono, nextjs): Amplify serves static sites only (#192)
+
 # Changelog
 
 ## v0.12.0 — 2026-11-29
