@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.1 — 2026-11-29
+
+### Bug Fixes
+- **library:** keep package floors at supported LTS: Python 3.11, Node 20, Go 1.21, Java 17 (#176) (#177)
+
 ## v0.11.0 — 2026-11-29
 
 ### Features
