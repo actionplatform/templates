@@ -198,7 +198,7 @@ The one source of truth for the catalog. Every entry has an `id` that is also it
 }
 ```
 
-The CLI reads it from its clone; the API fetches it raw from this repository (`ACTION_PLATFORM_TEMPLATES_INDEX`, refreshed every ten minutes) so a merged template shows up without a redeploy; the web app renders what the API answers. One `default: true` per type and stack.
+The CLI reads it from its clone; the API fetches it raw from this repository (`ACTION_PLATFORM_TEMPLATES_INDEX`, refreshed every ten minutes) so a merged template shows up without a redeploy; the web app renders what the API answers. One `default: true` per type and stack. A cloud entry may carry `excludes`, a list of `{ "template": "web/node/express", "reason": "…" }`: the platform does not offer that cloud for the template and shows the reason (`aws/amplify` excludes the Node servers).
 
 ## CI
 
