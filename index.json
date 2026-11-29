@@ -878,6 +878,28 @@
       "languages": [
         "node"
       ],
+      "excludes": [
+        {
+          "template": "web/node/express",
+          "reason": "aws/amplify serves static sites; express is a server — use aws/lambda or docker"
+        },
+        {
+          "template": "web/node/fastify",
+          "reason": "aws/amplify serves static sites; fastify is a server — use aws/lambda or docker"
+        },
+        {
+          "template": "web/node/nestjs",
+          "reason": "aws/amplify serves static sites; nestjs is a server — use aws/lambda or docker"
+        },
+        {
+          "template": "web/node/hono",
+          "reason": "aws/amplify serves static sites; hono is a server — use aws/lambda or docker"
+        },
+        {
+          "template": "web/node/nextjs",
+          "reason": "aws/amplify serves static sites; nextjs is a server — use aws/lambda or docker"
+        }
+      ],
       "icon": "assets/icons/aws.svg"
     },
     {
