@@ -15,7 +15,7 @@
     "README.md"
   ],
   "engines": {
-    "node": ">={{ cookiecutter._node_version }}"
+    "node": ">={{ cookiecutter._node_floor }}"
   },
   "publishConfig": {
     "access": "public"

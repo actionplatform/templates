@@ -5,7 +5,7 @@
 line-length = 79
 
 # Target Python version
-target-version = "py{{ cookiecutter._python_version|replace('.', '') }}"
+target-version = "py{{ cookiecutter._python_floor|replace('.', '') }}"
 
 # Exclude patterns
 exclude = [

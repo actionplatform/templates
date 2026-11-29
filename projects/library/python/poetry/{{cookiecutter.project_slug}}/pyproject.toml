@@ -5,7 +5,7 @@ authors = [{% if cookiecutter.author %}{ name = "{{ cookiecutter.author }}" }{% 
 description = "{{ cookiecutter.description }}"
 readme = "README.md"
 {% if cookiecutter.__spdx %}license = "{{ cookiecutter.__spdx }}"
-{% endif %}requires-python = ">={{ cookiecutter._python_version }}"
+{% endif %}requires-python = ">={{ cookiecutter._python_floor }}"
 keywords = ["sdk", "api-client"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -30,7 +30,7 @@ readme = "README.md"
 packages = [{ include = "{{ cookiecutter.package_name }}" }]
 
 [tool.poetry.dependencies]
-python = ">={{ cookiecutter._python_version }}"
+python = ">={{ cookiecutter._python_floor }}"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.0"

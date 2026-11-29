@@ -31,5 +31,6 @@
   "_copy_without_render": [
     ".github"
   ],
-  "_go_version": "1.27"
+  "_go_version": "1.27",
+  "_go_floor": "1.21"
 }
