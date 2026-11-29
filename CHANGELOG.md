@@ -1,3 +1,10 @@
+# Changelog
+
+## v0.13.0 — 2026-11-29
+
+### Features
+- **templates:** ship .gitattributes and mark scripts executable (#194)
+
 ## v0.12.1 — 2026-11-29
 
 ### Bug Fixes
