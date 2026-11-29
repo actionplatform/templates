@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2 — 2026-11-29
+
+### Bug Fixes
+- **docker:** the overlay ships `.github/workflows/deploy.yml`, which the platform dispatches on the release tag to build the Dockerfile and push `ghcr.io/<owner>/<repo>:<version>`; before, an app on the docker target had no image to deploy (#201)
+
 ## v0.13.1 — 2026-11-29
 
 ### Documentation
