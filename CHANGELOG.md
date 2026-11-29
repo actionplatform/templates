@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.1 — 2026-11-29
+
+### Documentation
+- **amplify:** the IAM steps of DEPLOY.md in PowerShell, for a developer on Windows without bash (#197)
+
 ## v0.13.0 — 2026-11-29
 
 ### Features
