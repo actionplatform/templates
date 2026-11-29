@@ -9,8 +9,8 @@ on:
 
 jobs:
   code-quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actionplatform/ci-github/setup@v1
       - uses: actionplatform/ci-github/check@v1

@@ -54,6 +54,10 @@ RUNNERS = {
     "swift": "ubuntu-24.04",
 }
 
+RUNNERS = {
+    "swift": "ubuntu-24.04",
+}
+
 TYPE_DEPENDABOT = {
     "desktop": [("cargo", "/src-tauri")],
 }
