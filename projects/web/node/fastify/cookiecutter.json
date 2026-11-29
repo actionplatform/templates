@@ -31,5 +31,5 @@
   "_copy_without_render": [
     ".github"
   ],
-  "_node_version": "22"
+  "_node_version": "26"
 }

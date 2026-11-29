@@ -34,5 +34,5 @@
     "jest.config.js",
     "src/hooks/useRequest/useRequest.js"
   ],
-  "_node_version": "22"
+  "_node_version": "26"
 }

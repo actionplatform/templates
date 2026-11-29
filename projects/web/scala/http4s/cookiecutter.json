@@ -32,8 +32,8 @@
     ".github",
     "build.sbt.lock"
   ],
-  "_java_version": "21",
+  "_java_version": "25",
   "_scala_version": "3.3.6",
   "_sbt_version": "1.11.7",
-  "_sbt_image_tag": "eclipse-temurin-21.0.13_9_1.13.1_3.3.9"
+  "_sbt_image_tag": "eclipse-temurin-25.0.5_8_1.13.1_3.10.1"
 }

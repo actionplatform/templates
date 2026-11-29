@@ -33,6 +33,6 @@
   "_copy_without_render": [
     ".github"
   ],
-  "_java_version": "21",
+  "_java_version": "25",
   "_kotlin_version": "2.4.21"
 }

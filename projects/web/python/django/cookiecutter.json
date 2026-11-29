@@ -32,5 +32,5 @@
     ".github",
     "poetry.lock"
   ],
-  "_python_version": "3.12"
+  "_python_version": "3.14"
 }

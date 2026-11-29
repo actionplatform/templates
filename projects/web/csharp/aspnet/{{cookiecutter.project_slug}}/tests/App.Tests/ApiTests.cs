@@ -40,6 +40,7 @@ public class ApiTests : IDisposable
         var created = await client.PostAsync("/api/v1/items", Json("""{"name":" first "}"""));
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var item = await created.Content.ReadFromJsonAsync<Item>();
+        Assert.NotNull(item);
         Assert.Equal(new Item(1, "first"), item);
 
         Assert.Equal(item, await client.GetFromJsonAsync<Item>("/api/v1/items/1"));

@@ -11,7 +11,7 @@ class Item:
     name: str
 
     @classmethod
-    def from_row(cls, row: ItemRow) -> "Item":
+    def from_row(cls, row: ItemRow) -> Item:
         return cls(id=row.id, name=row.name)
 
 
