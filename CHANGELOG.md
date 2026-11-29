@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.11.0 — 2026-11-29
+
+### Features
+- **templates:** add web/scala/http4s template (#148)
+- **kotlin:** emit language = kotlin in platform.toml (#170)
+
+### Chores
+- **templates:** align toolchains with the CI defaults: Python 3.14, Node 26, Go 1.27, Java 25, .NET 10, Elixir 1.20, Ruby 4.0, PHP 8.5 for web templates (#167) (#173)
+
+### CI
+- **templates:** use Swift 6.4 through swiftly in the check job (#171) (#172)
+- **shared:** add swift and scala support and run Swift on ubuntu-24.04
+
+### Documentation
+- **readme:** sellable README with verified badges and a quickstart
+
 ## v0.10.0 — 2026-11-28
 
 ### Features
