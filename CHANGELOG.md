@@ -1,5 +1,54 @@
 # Changelog
 
+## v0.10.0 — 2026-11-28
+
+### Features
+- **templates:** add web/ruby/rails template (#132) (#153)
+- **templates:** add web/csharp/aspnet (#129), web/php/slim (#81), web/php/laravel (#80) and web/rust/axum (#79)
+- **templates:** add web/node/nextjs template (#130) (#136)
+- **templates:** add web/elixir/phoenix (#97) (#126)
+- **web:** add go/grpc template (#101)
+- **templates:** add static/astro/site template (#100) (#124)
+- **templates:** add web/node/express template (#128) (#134)
+- **templates:** add web/python/flask template (#96) (#118)
+- **worker:** add worker/python/queue template (#125)
+- **templates:** add web/java/quarkus template (#92) (#114)
+- **templates:** add web/node/hono template (#94) (#110)
+- **templates:** add web/node/nestjs template (#93) (#109)
+- **templates:** add web/go/chi template (#91) (#113)
+- **templates:** add web/python/django template (#95) (#112)
+- **web:** python graphql template with Strawberry and FastAPI (#104)
+- **templates:** add plugin/wordpress/basic (#84) (#107)
+- **templates:** desktop/tauri/app, a Tauri 2 desktop app with React and Rust (#116)
+- **templates:** add cli/go/cobra released as binaries with goreleaser (#117)
+- **templates:** mobile/expo/app, an Expo React Native app (#111)
+- **templates:** job/python/lambda, an event-driven job on AWS Lambda with SAM (#86) (#102)
+
+### Bug Fixes
+- **tauri:** keep project name out of App.tsx so formatting is stable (#141)
+- **templates:** wordpress plugins pass phpcs whatever the project name (#137) (#138)
+- **templates:** mcp servers keep their format whatever the project name (#105) (#106)
+- **templates:** code quality and trivy run on pushes to main (#78)
+- **templates:** dependabot groups minor and patch updates and leaves majors to the template (#75) (#76)
+- **templates:** refresh lockfiles past known vulnerabilities and scan rendered templates (#74)
+- **templates:** react-vite welcome leaves out an empty description (#71)
+- **templates:** an empty description renders no blank paragraph (#71)
+
+### Chores
+- **maven:** bump plugins, junit and kotlin in Maven templates (#145) (#157)
+- **php:** bump phpunit to 10.5.67 in library/php/composer (#152) (#156)
+- **go:** bump cobra to 1.10.2 in library/go/cobra (#151) (#155)
+- **expo:** bump react and react-dom to 19.3.1 (#144) (#154)
+- **python:** bump ruff, fastapi, uvicorn, graphql-core and pytest-asyncio (#143) (#150)
+
+### CI
+- **templates:** set up the .NET toolchain (#131)
+- **dependabot:** drop composer and hold setup-swift at v2 (#160) (#161)
+- **dependabot:** watch actions and manifests that parse unrendered (#149)
+- **actions:** bump github actions to latest majors (#147)
+- **templates:** set up elixir, swift and scala toolchains (#121) (#122)
+- check only the templates a change touches (#119) (#120)
+
 ## v0.9.0 — 2026-11-25
 
 ### Features
