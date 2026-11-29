@@ -1,6 +1,6 @@
 {
   "lockVersion" : 1,
-  "timestamp" : "2026-11-28T22:53:23.928690201Z",
+  "timestamp" : "2026-11-29T00:00:10.794717072Z",
   "configurations" : [
     "compile",
     "debian",
@@ -52,11 +52,11 @@
     {
       "org" : "co.fs2",
       "name" : "fs2-core_3",
-      "version" : "3.11.0",
+      "version" : "3.15.0",
       "artifacts" : [
         {
           "name" : "fs2-core_3.jar",
-          "hash" : "sha1:329c2b8bc537d770dbff80b774fdd1d247f99bc8"
+          "hash" : "sha1:f70aa4497b2f07e8cf85b1afc3da0502885bea1a"
         }
       ],
       "configurations" : [
@@ -68,11 +68,11 @@
     {
       "org" : "co.fs2",
       "name" : "fs2-io_3",
-      "version" : "3.11.0",
+      "version" : "3.15.0",
       "artifacts" : [
         {
           "name" : "fs2-io_3.jar",
-          "hash" : "sha1:5509f848735e39277dff96668ceb2f253cf6017a"
+          "hash" : "sha1:7b276343c787e8d3bf2b2ae707566b3d2d0b29c7"
         }
       ],
       "configurations" : [
@@ -84,11 +84,11 @@
     {
       "org" : "com.comcast",
       "name" : "ip4s-core_3",
-      "version" : "3.6.0",
+      "version" : "3.8.0",
       "artifacts" : [
         {
           "name" : "ip4s-core_3.jar",
-          "hash" : "sha1:a10a19c26ca4cb065f79c315f1b9724a039c98eb"
+          "hash" : "sha1:c48f7cddea5480c8cd2ff0a1d821cada9747eb20"
         }
       ],
       "configurations" : [
@@ -116,11 +116,11 @@
     {
       "org" : "io.circe",
       "name" : "circe-core_3",
-      "version" : "0.14.10",
+      "version" : "0.14.17",
       "artifacts" : [
         {
           "name" : "circe-core_3.jar",
-          "hash" : "sha1:21c1e59454882ab49838ebc7d74d16f0c9a435c1"
+          "hash" : "sha1:7a0d98313db448b8ea0bbefa07103019816eaa36"
         }
       ],
       "configurations" : [
@@ -148,11 +148,11 @@
     {
       "org" : "io.circe",
       "name" : "circe-jawn_3",
-      "version" : "0.14.8",
+      "version" : "0.14.17",
       "artifacts" : [
         {
           "name" : "circe-jawn_3.jar",
-          "hash" : "sha1:df0330633098944ae2af8f67d6d2d26e27519625"
+          "hash" : "sha1:9552290beb19377fcd66d3bb6e869be7617c9ea3"
         }
       ],
       "configurations" : [
@@ -164,11 +164,11 @@
     {
       "org" : "io.circe",
       "name" : "circe-numbers_3",
-      "version" : "0.14.10",
+      "version" : "0.14.17",
       "artifacts" : [
         {
           "name" : "circe-numbers_3.jar",
-          "hash" : "sha1:5e15f5e38135614e4d0e1d54b2c4103fce337705"
+          "hash" : "sha1:6ac4e5fab080c900464f076a7753312f469978d2"
         }
       ],
       "configurations" : [
@@ -208,11 +208,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-circe_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-circe_3.jar",
-          "hash" : "sha1:4a2cc3e1e2ee9b676e83f097a27294245f06f9f2"
+          "hash" : "sha1:7075ac8e14fb765fa43189b83e60feba5d31db55"
         }
       ],
       "configurations" : [
@@ -224,11 +224,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-core_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-core_3.jar",
-          "hash" : "sha1:b4fb243630393736b4ff4094f4f6c690d0c9c8e1"
+          "hash" : "sha1:ab6a42b9e09e39770754dde8212f26c60017b96c"
         }
       ],
       "configurations" : [
@@ -240,11 +240,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-crypto_3",
-      "version" : "0.2.4",
+      "version" : "0.2.5",
       "artifacts" : [
         {
           "name" : "http4s-crypto_3.jar",
-          "hash" : "sha1:d51da7eed8e2a274a18400669148b0c8604c33c3"
+          "hash" : "sha1:9b4c97c38daf291041d2c7c42f2156e2d2cb7553"
         }
       ],
       "configurations" : [
@@ -256,11 +256,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-dsl_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-dsl_3.jar",
-          "hash" : "sha1:0a5c6214859ee92a800157fbec7640513538b8f9"
+          "hash" : "sha1:8dc2b16c1e6145ea524cf638c5f688c36be1e785"
         }
       ],
       "configurations" : [
@@ -272,11 +272,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-ember-core_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-ember-core_3.jar",
-          "hash" : "sha1:b4b944cb350b589d0e2719c582d1450e59f4e1bf"
+          "hash" : "sha1:c6836bc3ece9835484a1d6e5614bebf1119a4436"
         }
       ],
       "configurations" : [
@@ -288,11 +288,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-ember-server_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-ember-server_3.jar",
-          "hash" : "sha1:6129de7945b516c801b540327dca2579a91ccfa2"
+          "hash" : "sha1:b78e16a941f40668c50f58c25af528e17550a93e"
         }
       ],
       "configurations" : [
@@ -304,11 +304,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-jawn_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-jawn_3.jar",
-          "hash" : "sha1:4350cffd0df5b5bc33e3b7cb85ea042fb014e188"
+          "hash" : "sha1:b2ac6ad2b5c7204587d2f317121059c768866369"
         }
       ],
       "configurations" : [
@@ -320,11 +320,11 @@
     {
       "org" : "org.http4s",
       "name" : "http4s-server_3",
-      "version" : "0.23.30",
+      "version" : "0.23.39",
       "artifacts" : [
         {
           "name" : "http4s-server_3.jar",
-          "hash" : "sha1:4f17930c26daf027f6ddbc788ff96c55213f667b"
+          "hash" : "sha1:f6650eb47d81c338cab69f513fb88721ad377036"
         }
       ],
       "configurations" : [
@@ -352,11 +352,11 @@
     {
       "org" : "org.scala-lang",
       "name" : "scala-library",
-      "version" : "2.13.16",
+      "version" : "2.13.18",
       "artifacts" : [
         {
           "name" : "scala-library.jar",
-          "hash" : "sha1:9e064d9304904fd7b6bd2b55a9e601b8c1c9006e"
+          "hash" : "sha1:eb2086988c25b08705472cc750654570900362e5"
         }
       ],
       "configurations" : [
@@ -368,11 +368,11 @@
     {
       "org" : "org.scala-lang",
       "name" : "scala3-library_3",
-      "version" : "3.3.6",
+      "version" : "3.3.9",
       "artifacts" : [
         {
           "name" : "scala3-library_3.jar",
-          "hash" : "sha1:034bb6603c8cbc4ef4b13b4e5a48636f00b3a35b"
+          "hash" : "sha1:e7fa78d579be8a5f33b00be9d59fab95d3146f0c"
         }
       ],
       "configurations" : [
@@ -440,11 +440,11 @@
     {
       "org" : "org.scodec",
       "name" : "scodec-bits_3",
-      "version" : "1.1.38",
+      "version" : "1.2.5",
       "artifacts" : [
         {
           "name" : "scodec-bits_3.jar",
-          "hash" : "sha1:3b2b8b0e757ee6fa6ec2cadc5e0e4c5b55bdc798"
+          "hash" : "sha1:26795cc0c673c36c8c1ca9ae5abec23990413b09"
         }
       ],
       "configurations" : [
@@ -471,12 +471,44 @@
     },
     {
       "org" : "org.typelevel",
+      "name" : "algebra_3",
+      "version" : "2.13.0",
+      "artifacts" : [
+        {
+          "name" : "algebra_3.jar",
+          "hash" : "sha1:305e7d234d4755134a05a9ea9ae5f79ebe700682"
+        }
+      ],
+      "configurations" : [
+        "compile",
+        "runtime",
+        "test"
+      ]
+    },
+    {
+      "org" : "org.typelevel",
       "name" : "case-insensitive_3",
-      "version" : "1.4.2",
+      "version" : "1.5.0",
       "artifacts" : [
         {
           "name" : "case-insensitive_3.jar",
-          "hash" : "sha1:fe70a06a40e7f65bb885c3bae7c97e6c93f0bfda"
+          "hash" : "sha1:c5d576756b6444f63da5cbf1e10710d0d99911e2"
+        }
+      ],
+      "configurations" : [
+        "compile",
+        "runtime",
+        "test"
+      ]
+    },
+    {
+      "org" : "org.typelevel",
+      "name" : "cats-collections-core_3",
+      "version" : "0.9.10",
+      "artifacts" : [
+        {
+          "name" : "cats-collections-core_3.jar",
+          "hash" : "sha1:bf34def762c7afe9abdcbefa8ca40d74dfd225ab"
         }
       ],
       "configurations" : [
@@ -488,11 +520,11 @@
     {
       "org" : "org.typelevel",
       "name" : "cats-core_3",
-      "version" : "2.12.0",
+      "version" : "2.13.0",
       "artifacts" : [
         {
           "name" : "cats-core_3.jar",
-          "hash" : "sha1:b253dca30971fd04a4ee5e3f5e9f6e623257656b"
+          "hash" : "sha1:cafcdb23af26a0b2de13a1b362ae33c72fafcd6a"
         }
       ],
       "configurations" : [
@@ -504,98 +536,59 @@
     {
       "org" : "org.typelevel",
       "name" : "cats-effect-kernel_3",
-      "version" : "3.5.7",
+      "version" : "3.7.1",
       "artifacts" : [
         {
           "name" : "cats-effect-kernel_3.jar",
-          "hash" : "sha1:bd7b864c544e6ca93e891002342fce9a487c31c8"
+          "hash" : "sha1:ebd42e0e91c750a3519724267f7b62ef7713b1fd"
         }
       ],
       "configurations" : [
         "compile",
-        "runtime"
-      ]
-    },
-    {
-      "org" : "org.typelevel",
-      "name" : "cats-effect-kernel_3",
-      "version" : "3.6.0",
-      "artifacts" : [
-        {
-          "name" : "cats-effect-kernel_3.jar",
-          "hash" : "sha1:54191b511dc7458f0d4312c700f5ea31d3c288e8"
-        }
-      ],
-      "configurations" : [
+        "runtime",
         "test"
       ]
     },
     {
       "org" : "org.typelevel",
       "name" : "cats-effect-std_3",
-      "version" : "3.5.7",
+      "version" : "3.7.1",
       "artifacts" : [
         {
           "name" : "cats-effect-std_3.jar",
-          "hash" : "sha1:d9864d7037668c9f49b0d5d3de4d0f3ad1e30f8e"
+          "hash" : "sha1:b44e0779f1c28976f78b3564c6bab29f7919db62"
         }
       ],
       "configurations" : [
         "compile",
-        "runtime"
-      ]
-    },
-    {
-      "org" : "org.typelevel",
-      "name" : "cats-effect-std_3",
-      "version" : "3.6.0",
-      "artifacts" : [
-        {
-          "name" : "cats-effect-std_3.jar",
-          "hash" : "sha1:128e8b0a7b980280fa018f01e57aef59dd7b2aef"
-        }
-      ],
-      "configurations" : [
+        "runtime",
         "test"
       ]
     },
     {
       "org" : "org.typelevel",
       "name" : "cats-effect_3",
-      "version" : "3.5.4",
+      "version" : "3.7.1",
       "artifacts" : [
         {
           "name" : "cats-effect_3.jar",
-          "hash" : "sha1:50268b1c97dbd9ed99aa7810276f5b78704fec66"
+          "hash" : "sha1:c1da89c5eff1f9b9e3b8f20c6b55f42d16a867dd"
         }
       ],
       "configurations" : [
         "compile",
-        "runtime"
-      ]
-    },
-    {
-      "org" : "org.typelevel",
-      "name" : "cats-effect_3",
-      "version" : "3.6.0",
-      "artifacts" : [
-        {
-          "name" : "cats-effect_3.jar",
-          "hash" : "sha1:1ffa33964ddc11f71358840a1716bc3851c7dcd1"
-        }
-      ],
-      "configurations" : [
+        "runtime",
         "test"
       ]
     },
     {
       "org" : "org.typelevel",
       "name" : "cats-kernel_3",
-      "version" : "2.12.0",
+      "version" : "2.13.0",
       "artifacts" : [
         {
           "name" : "cats-kernel_3.jar",
-          "hash" : "sha1:6839388dbf6385fabceff4e8927c0b79562c4e42"
+          "hash" : "sha1:b54ec5e7b865852b84856f5781c7b8426d3a73a4"
         }
       ],
       "configurations" : [
@@ -607,25 +600,43 @@
     {
       "org" : "org.typelevel",
       "name" : "cats-mtl_3",
-      "version" : "1.3.1",
+      "version" : "1.7.0",
       "artifacts" : [
         {
           "name" : "cats-mtl_3.jar",
-          "hash" : "sha1:79c807bef91eb9aafcd2d67d1da4120b7bb55847"
+          "hash" : "sha1:b546dd170f4b34b0466f82b96b56b44d7640a14e"
         }
       ],
       "configurations" : [
+        "compile",
+        "runtime",
         "test"
       ]
     },
     {
       "org" : "org.typelevel",
       "name" : "cats-parse_3",
-      "version" : "1.0.0",
+      "version" : "1.1.0",
       "artifacts" : [
         {
           "name" : "cats-parse_3.jar",
-          "hash" : "sha1:c778c3da45c858b046a582c02e9a3cf2a1eb06fb"
+          "hash" : "sha1:fdec5b041de29dfe6b3e0535d728ede265c46907"
+        }
+      ],
+      "configurations" : [
+        "compile",
+        "runtime",
+        "test"
+      ]
+    },
+    {
+      "org" : "org.typelevel",
+      "name" : "idna4s-core_3",
+      "version" : "0.1.0",
+      "artifacts" : [
+        {
+          "name" : "idna4s-core_3.jar",
+          "hash" : "sha1:8cdc1c3899514b4857fb22a00c63f31417a0f811"
         }
       ],
       "configurations" : [
@@ -637,11 +648,11 @@
     {
       "org" : "org.typelevel",
       "name" : "jawn-fs2_3",
-      "version" : "2.4.0",
+      "version" : "2.6.0",
       "artifacts" : [
         {
           "name" : "jawn-fs2_3.jar",
-          "hash" : "sha1:2a54c390e94dc5435c5adb1732372c006814dfea"
+          "hash" : "sha1:4bde7b29a311b1ebe9d00acf4420acce531904c3"
         }
       ],
       "configurations" : [
@@ -653,11 +664,11 @@
     {
       "org" : "org.typelevel",
       "name" : "jawn-parser_3",
-      "version" : "1.5.1",
+      "version" : "1.7.0",
       "artifacts" : [
         {
           "name" : "jawn-parser_3.jar",
-          "hash" : "sha1:c1bf59b9de01bc9479c3d8b5420a8edaab6fa261"
+          "hash" : "sha1:1df84be8061bf37ccd32de5b85c091ab0230538c"
         }
       ],
       "configurations" : [
@@ -669,11 +680,11 @@
     {
       "org" : "org.typelevel",
       "name" : "literally_3",
-      "version" : "1.1.0",
+      "version" : "1.2.0",
       "artifacts" : [
         {
           "name" : "literally_3.jar",
-          "hash" : "sha1:14eb53559df5119d79b721449519c7b683b3eb50"
+          "hash" : "sha1:dd85bb070bb2737b1df7fe72bf24b114e3ec7aad"
         }
       ],
       "configurations" : [
@@ -685,11 +696,11 @@
     {
       "org" : "org.typelevel",
       "name" : "log4cats-core_3",
-      "version" : "2.7.0",
+      "version" : "2.8.0",
       "artifacts" : [
         {
           "name" : "log4cats-core_3.jar",
-          "hash" : "sha1:36fefc4aced30760425d8850881571cf8db1f607"
+          "hash" : "sha1:23f4553c2b171dbed1aef898b5ef0d10dc612b2e"
         }
       ],
       "configurations" : [
@@ -701,11 +712,11 @@
     {
       "org" : "org.typelevel",
       "name" : "log4cats-slf4j_3",
-      "version" : "2.7.0",
+      "version" : "2.8.0",
       "artifacts" : [
         {
           "name" : "log4cats-slf4j_3.jar",
-          "hash" : "sha1:dfbdf653c28059f7f42ef0e09b5a60cb619dcfc4"
+          "hash" : "sha1:509f7c84d7266424d569aebb5f37d2cfed0f9e09"
         }
       ],
       "configurations" : [
@@ -731,11 +742,11 @@
     {
       "org" : "org.typelevel",
       "name" : "vault_3",
-      "version" : "3.6.0",
+      "version" : "3.7.0",
       "artifacts" : [
         {
           "name" : "vault_3.jar",
-          "hash" : "sha1:b7984a933866e0f9b5d74403a5c85a55c03a12d8"
+          "hash" : "sha1:fc3242135c5217d9f56893d0ea6e3232e86bf64b"
         }
       ],
       "configurations" : [

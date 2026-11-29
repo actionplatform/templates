@@ -35,5 +35,5 @@ object App:
     result.fold(failure, item => Ok(item))
 
   private def failure(error: ItemError): IO[Response[IO]] = error match
-    case ItemError.Invalid(_)  => UnprocessableEntity(ErrorBody(error.message))
+    case ItemError.Invalid(_)  => UnprocessableContent(ErrorBody(error.message))
     case ItemError.NotFound(_) => NotFound(ErrorBody(error.message))

@@ -52,13 +52,13 @@ class AppSuite extends CatsEffectSuite:
 
   test("blank name is unprocessable") {
     call(post(Json.obj("name" -> "  ".asJson))).map(res =>
-      assertEquals(res.status, Status.UnprocessableEntity)
+      assertEquals(res.status, Status.UnprocessableContent)
     )
   }
 
   test("long name is unprocessable") {
     call(post(Json.obj("name" -> ("x" * 41).asJson))).map(res =>
-      assertEquals(res.status, Status.UnprocessableEntity)
+      assertEquals(res.status, Status.UnprocessableContent)
     )
   }
 
