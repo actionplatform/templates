@@ -83,6 +83,10 @@ jobs:
           format: table
           exit-code: "1"
 
+      - if: matrix.template.language == 'python'
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: ${{ env.PROJECT }}/.python-version
       - if: matrix.template.language == 'go'
         uses: actions/setup-go@v7
         with:
@@ -90,20 +94,26 @@ jobs:
       - if: matrix.template.language == 'node'
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ${{ env.PROJECT }}/.nvmrc
       - if: matrix.template.language == 'java'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "21"
+          java-version-file: ${{ env.PROJECT }}/.java-version
       - if: matrix.template.language == 'ruby'
         uses: ruby/setup-ruby@v1
         with:
           working-directory: ${{ env.PROJECT }}
       - if: matrix.template.language == 'php'
+        id: php
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/lib.sh -o "$RUNNER_TEMP/lib.sh"
+          echo "version=$(. "$RUNNER_TEMP/lib.sh" && ap_php_version)" >> "$GITHUB_OUTPUT"
+      - if: matrix.template.language == 'php'
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.3"
+          php-version: ${{ steps.php.outputs.version }}
       - if: matrix.template.language == 'rust'
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -111,12 +121,12 @@ jobs:
       - if: matrix.template.language == 'csharp'
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: "9.0.x"
+          global-json-file: ${{ env.PROJECT }}/global.json
       - if: matrix.template.language == 'elixir'
         uses: erlef/setup-beam@v1
         with:
-          elixir-version: "1.17"
-          otp-version: "27"
+          elixir-version: "1.20"
+          otp-version: "28"
       - if: matrix.template.language == 'swift'
         uses: vapor/swiftly-action@v0.2
         with:
@@ -125,7 +135,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "21"
+          java-version-file: ${{ env.PROJECT }}/.java-version
       - if: matrix.template.language == 'scala'
         uses: sbt/setup-sbt@v1
 

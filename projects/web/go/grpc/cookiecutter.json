@@ -33,5 +33,5 @@
     "go.sum",
     "internal/gen"
   ],
-  "_go_version": "1.26.0"
+  "_go_version": "1.27"
 }

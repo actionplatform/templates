@@ -33,6 +33,6 @@
     "mix.lock"
   ],
   "__module": "{{ cookiecutter.package_name.split('_')|map('capitalize')|join }}",
-  "_elixir_version": "1.17",
-  "_otp_version": "27"
+  "_elixir_version": "1.20",
+  "_otp_version": "28"
 }

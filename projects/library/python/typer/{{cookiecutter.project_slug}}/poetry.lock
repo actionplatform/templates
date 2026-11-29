@@ -666,5 +666,5 @@ typing-extensions = ">=4.15.0"
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.12"
-content-hash = "427a99062bd32d9d3cbf83b3fe52f1b19ee5c2c00ca76b530d996ac2fca50631"
+python-versions = ">=3.14"
+content-hash = "4a3cf149fae9bd90bed992e9cf0efd429eac1db1d41059013dc333efe52d6772"

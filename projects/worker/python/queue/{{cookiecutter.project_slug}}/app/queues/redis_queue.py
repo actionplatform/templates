@@ -14,14 +14,14 @@ from app.queues.base import Delivery
 
 
 class RedisQueue:
-    def __init__(self, client: "redis.Redis", name: str, worker_id: str):
+    def __init__(self, client: redis.Redis, name: str, worker_id: str):
         self._client = client
         self._name = name
         self._processing = f"{name}:processing:{worker_id}"
         self._failed = f"{name}:failed"
 
     @classmethod
-    def from_url(cls, url: str, name: str, worker_id: str) -> "RedisQueue":
+    def from_url(cls, url: str, name: str, worker_id: str) -> RedisQueue:
         return cls(
             redis.Redis.from_url(url, decode_responses=True), name, worker_id
         )
