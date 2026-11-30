@@ -5,6 +5,7 @@ stack = "python"
 template = "scheduled"
 ci = "{{ cookiecutter.ci }}"
 language = "python"
+runtime = "python{{ cookiecutter._python_version }}"
 
 {% if cookiecutter.github_owner %}[source_host]
 kind = "{{ cookiecutter.source_host }}"
