@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.3 — 2026-11-30
+
+### Bug Fixes
+- **ruby:** pin the rails and sinatra templates to Ruby 3.3
+
 ## v0.13.2 — 2026-11-29
 
 ### Bug Fixes
