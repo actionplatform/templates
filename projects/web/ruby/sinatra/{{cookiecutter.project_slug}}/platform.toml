@@ -5,6 +5,7 @@ stack = "ruby"
 template = "sinatra"
 ci = "{{ cookiecutter.ci }}"
 language = "ruby"
+runtime = "ruby{{ cookiecutter._ruby_version }}"
 
 {% if cookiecutter.github_owner %}[source_host]
 kind = "{{ cookiecutter.source_host }}"

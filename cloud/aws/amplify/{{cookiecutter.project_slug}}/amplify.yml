@@ -3,7 +3,7 @@ frontend:
   phases:
     preBuild:
       commands:
-        - nvm use
+        - nvm use{% if cookiecutter.runtime %} {{ cookiecutter.runtime | replace("nodejs", "") | replace(".x", "") }}{% endif %}
         - npm ci
         - npm run lint
         - npm test

@@ -9,6 +9,7 @@
   "type": [
     "web"
   ],
+  "runtime": "",
   "ci": [
     "github",
     "gitlab",

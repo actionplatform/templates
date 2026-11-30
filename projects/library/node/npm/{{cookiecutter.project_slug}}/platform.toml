@@ -5,6 +5,7 @@ stack = "node"
 template = "npm"
 ci = "{{ cookiecutter.ci }}"
 language = "node"
+runtime = "nodejs{{ cookiecutter._node_version }}.x"
 
 {% if cookiecutter.github_owner %}[source_host]
 kind = "{{ cookiecutter.source_host }}"
