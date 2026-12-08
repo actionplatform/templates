@@ -9,6 +9,10 @@ on:
       registry:
         description: Where it goes — the scope the platform deploys to
         required: true
+      skip_gates:
+        description: Gates to skip, comma-separated — sent by the platform when a deploy skips a gate the target declares
+        required: false
+        default: ""
 
 permissions:
   contents: read

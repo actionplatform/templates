@@ -7,7 +7,7 @@ Shared: the four GitHub workflows and `dependabot.yml` (`__ECOSYSTEM__` becomes 
 package ecosystem), `.gitlab-ci.yml`, `Jenkinsfile` and `bitbucket-pipelines.yml` (`__IMAGE__`
 becomes the language's CI image), the post-generation hook, `.editorconfig`, `.gitattributes`, `LICENSE`,
 `.gitignore` (`gitignore/common` + `gitignore/<language>`), `publish.yml` for the `library` type
-(the workflow the platform dispatches with `version` and `registry`), and the head of `AGENTS.md` —
+(the workflow the platform dispatches with `version`, `registry` and, when a gate is skipped, `skip_gates`), and the head of `AGENTS.md` —
 everything from `## Commits` to before `## Layout`, which each template writes itself.
 The `empty` template gets `.editorconfig`, `.gitattributes` and the common `.gitignore` only."""
 
