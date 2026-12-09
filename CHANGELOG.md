@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.13.4 — 2026-12-09
+
+### Features
+- **amplify:** render nvm use from the project's runtime (#208)
+- **projects:** write the pinned language version as [project] runtime (#208)
+
+### Bug Fixes
+- **workflows:** declare the skip_gates input of the dispatched publish workflows (#211) (#212)
+- **expo:** bump cross-spawn to 7.1.1 (#214) (#216)
+- **rails:** bump websocket-driver to 0.9.2 (#213) (#215)
+
+### Docs
+- **readme:** the runtime every template writes (#208)
+
 ## v0.13.3 — 2026-11-30
 
 ### Bug Fixes
