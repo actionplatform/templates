@@ -123,7 +123,16 @@ def expected(template: Path) -> dict[Path, str]:
 
     if data.get("_type") == "library":
         for rel in LIBRARY_FILES:
-            files[template / SLUG / rel] = (SHARED / rel.split("/")[-1]).read_text()
+            text = (SHARED / rel.split("/")[-1]).read_text()
+
+            if language == "python":
+                text = text.replace(
+                    "    runs-on: ubuntu-latest\n",
+                    "    runs-on: ubuntu-latest\n    environment: pypi\n",
+                    1,
+                )
+
+            files[template / SLUG / rel] = text
 
     files[template / HOOK] = (SHARED / HOOK).read_text()
 
