@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.5 — 2026-12-12
+
+### CI
+- **library:** declare the pypi environment on python library publish (#218)
+
 ## v0.13.4 — 2026-12-09
 
 ### Features
