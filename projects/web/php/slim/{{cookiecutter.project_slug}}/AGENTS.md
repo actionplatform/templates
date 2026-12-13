@@ -22,6 +22,10 @@ Rules.
 
 `!` after the type/scope, or a `BREAKING CHANGE:` footer, marks a major bump. One commit per concern; stage files explicitly — never `git add .`. CI enforces the format on every pull request (`conventional-commit` workflow).
 
+## No AI references
+
+Never mention AI or AI tools in commit messages, pull request or issue text, code, comments, documentation, templates or skills: no Claude, Claude Code, Codex, Gemini, ChatGPT, Copilot, no `Co-Authored-By` trailer for an AI, no "Generated with", no "AI-assisted" badge. CI fails a pull request whose commits break this rule.
+
 ## Branches
 
 Git-flow, enforced by git hooks locally (`action-platform install` once per clone) and by CI on pull requests:

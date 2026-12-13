@@ -64,6 +64,7 @@ CI_FILES = [
     ".github/workflows/gitflow.yml",
     ".github/workflows/trivy.yml",
     ".github/dependabot.yml",
+    ".github/pull_request_template.md",
     ".gitlab-ci.yml",
     "Jenkinsfile",
     "bitbucket-pipelines.yml",
