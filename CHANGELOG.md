@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.13.6 — 2026-12-13
+
+### Bug Fixes
+- **django:** bump Django to 5.2.20 (#227)
+
+### Docs
+- **shared:** forbid AI references and add a PR template checklist (#224) (#225)
+- **readme:** simplify the README (#221) (#222)
+
 ## v0.13.5 — 2026-12-12
 
 ### CI
