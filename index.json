@@ -919,6 +919,7 @@
         "rust",
         "csharp"
       ],
+      "dockerfile": true,
       "icon": "assets/icons/docker.svg"
     }
   ],
