@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.13.7 — 2026-12-19
+
+### Bug Fixes
+- **cloud:** render the docker cloud for any language (#233) (#234)
+- **templates:** bump action_text-trix and golang.org/x/net (#235) (#236)
+- align the platform.toml scope with the hosted platform (#231) (#232)
+
+### Chores
+- **platform:** declare scopes and the deploy target (#229)
+
 ## v0.13.6 — 2026-12-13
 
 ### Bug Fixes
