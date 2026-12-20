@@ -33,7 +33,7 @@ packages = [{ include = "{{ cookiecutter.package_name }}" }]
 python = ">={{ cookiecutter._python_floor }}"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.3.0"
+pytest = "^9.0.3"
 pytest-cov = "^6.0.0"
 
 [tool.poetry.group.code-quality.dependencies]
