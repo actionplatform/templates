@@ -16,3 +16,9 @@ changelog = "conventional"
 name = "library-production"
 kind = "library"
 criticality = "medium"
+
+[[deploy.targets]]
+name = "git"
+kind = "git"
+repository = "https://github.com/actionplatform/templates"
+stages = ["library-production"]
