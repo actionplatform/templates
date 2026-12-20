@@ -12,7 +12,7 @@ python = ">={{ cookiecutter._python_version }}"
 redis = "^6.0.0"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.3.0"
+pytest = "^9.0.3"
 fakeredis = "^2.26.0"
 
 [tool.poetry.group.code-quality.dependencies]
