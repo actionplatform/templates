@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.13.8 — 2026-12-20
+
+### Bug Fixes
+- **deps:** patch dependabot alerts in template locks (#240) (#241)
+
+### Chores
+- **deps:** bump quarkus.version (#239)
+- **deps-dev:** bump org.apache.maven.plugins:maven-surefire-plugin (#238)
+- **deps-dev:** bump the dependencies group across 1 directory with 2 updates (#223)
+
 ## v0.13.7 — 2026-12-19
 
 ### Bug Fixes
