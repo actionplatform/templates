@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.13.9 — 2026-12-20
+
+### Bug Fixes
+- **deps:** lock vitest 4.1.12 in node templates (#248)
+- **deps:** close open Dependabot alerts in template locks (#243) (#244)
+
+### Chores
+- **platform:** declare the git deploy target (#246)
+
 ## v0.13.8 — 2026-12-20
 
 ### Bug Fixes
