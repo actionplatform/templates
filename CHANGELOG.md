@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.10 — 2026-12-21
+
+### Bug Fixes
+- **deps:** lock minimatch 11.0.19 under test-exclude in the react template (#250) (#251)
+
 ## v0.13.9 — 2026-12-20
 
 ### Bug Fixes
