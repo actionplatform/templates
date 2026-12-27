@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.14.1 — 2026-12-27
+
+### Bug Fixes
+- **docker:** build rust apps on the 1.100 images (#257)
+
 ## v0.14.0 — 2026-12-27
 
 ### Build
