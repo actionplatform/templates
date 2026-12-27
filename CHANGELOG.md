@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.14.0 — 2026-12-27
+
+### Build
+- **deps:** move every template to the latest versions (#254)
+
 ## v0.13.10 — 2026-12-21
 
 ### Bug Fixes
