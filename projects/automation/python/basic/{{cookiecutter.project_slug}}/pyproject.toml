@@ -11,11 +11,11 @@ readme = "README.md"
 python = ">={{ cookiecutter._python_version }}"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.0.3"
+pytest = "^9.2.0"
 
 [tool.poetry.group.code-quality.dependencies]
-ruff = "^0.17.0"
-mypy = "^1.13.0"
+ruff = "^0.17.8"
+mypy = "^2.5.0"
 
 [tool.ruff]
 extend = ".code_quality/ruff.toml"

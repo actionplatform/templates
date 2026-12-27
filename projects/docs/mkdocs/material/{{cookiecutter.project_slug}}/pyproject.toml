@@ -7,7 +7,7 @@ authors = [{% if cookiecutter.author %}"{{ cookiecutter.author }}"{% endif %}]
 
 [tool.poetry.dependencies]
 python = "^{{ cookiecutter._python_version }}"
-mkdocs-material = "^9.5"
+mkdocs-material = "^9.8"
 
 [build-system]
 requires = ["poetry-core"]
