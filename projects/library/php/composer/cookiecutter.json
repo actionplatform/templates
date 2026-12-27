@@ -33,5 +33,5 @@
     ".github",
     "composer.lock"
   ],
-  "_php_version": "8.2"
+  "_php_version": "8.4"
 }
