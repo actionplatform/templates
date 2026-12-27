@@ -1,7 +1,7 @@
 # Two stages, the same shape for every language: the build image assembles the app with ap-build,
 # the runtime image runs it. The app serves HTTP on $PORT.
 {%- set lang = "java" if cookiecutter.language in ["java", "kotlin"] else cookiecutter.language %}
-{%- set version = {"python": "3.14", "node": "26", "go": "1.27", "java": "25", "ruby": "4.0", "php": "8.5", "rust": "1.90", "csharp": "10.0"}.get(lang) %}
+{%- set version = {"python": "3.14", "node": "26", "go": "1.27", "java": "25", "ruby": "4.0", "php": "8.5", "rust": "1.100", "csharp": "10.0"}.get(lang) %}
 {%- if version %}
 {%- set arg = lang|upper ~ "_VERSION" %}
 # The language version: every build/runtime image exists per version (see actionplatform/images-base versions.json).
