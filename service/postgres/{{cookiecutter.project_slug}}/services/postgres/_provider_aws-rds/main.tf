@@ -3,7 +3,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
 }
@@ -20,7 +20,7 @@ resource "random_password" "db" {
 resource "aws_db_instance" "this" {
   identifier             = "${var.project}-${var.stage}"
   engine                 = "postgres"
-  engine_version         = "16"
+  engine_version         = "18"
   instance_class         = var.instance_class
   allocated_storage      = 20
   db_name                = replace(var.project, "-", "_")
