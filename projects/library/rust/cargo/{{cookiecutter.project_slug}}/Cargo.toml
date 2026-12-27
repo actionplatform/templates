@@ -1,7 +1,7 @@
 [package]
 name = "{{ cookiecutter.package_name }}"
 version = "0.0.0"
-edition = "2021"
+edition = "2024"
 description = "{{ cookiecutter.description }}"
 {% if cookiecutter.__spdx %}license = "{{ cookiecutter.__spdx }}"
 {% endif %}repository = "https://{{ cookiecutter.__domain }}/{{ cookiecutter.__owner }}/{{ cookiecutter.project_slug }}"

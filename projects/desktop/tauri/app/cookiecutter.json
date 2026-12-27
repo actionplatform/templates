@@ -32,5 +32,5 @@
     ".github"
   ],
   "_node_version": "26",
-  "_rust_version": "1.94"
+  "_rust_version": "1.100"
 }
