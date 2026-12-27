@@ -163,3 +163,48 @@ jobs:
           rustup toolchain install
           npm run lint:rust
           npm run test:rust
+
+  overlay-probe:
+    name: probe ${{ matrix.id }} ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: web/rust/axum, language: rust, version: "1.100", arg: RUST_VERSION }
+          - { id: web/go/gin, language: go, version: "1.26", arg: GO_VERSION }
+          - { id: web/go/gin, language: go, version: "1.27", arg: GO_VERSION }
+          - { id: web/go/chi, language: go, version: "1.26", arg: GO_VERSION }
+          - { id: web/go/chi, language: go, version: "1.27", arg: GO_VERSION }
+          - { id: web/go/grpc, language: go, version: "1.26", arg: GO_VERSION }
+          - { id: web/go/grpc, language: go, version: "1.27", arg: GO_VERSION }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install cookiecutter
+      - run: python scripts/render.py --ci github --only ${{ matrix.id }} out
+      - run: cookiecutter cloud/docker --no-input -f -o out/${{ matrix.id }} project_name="sample app" language=${{ matrix.language }} ci=github
+      - run: docker build --build-arg ${{ matrix.arg }}=${{ matrix.version }} out/${{ matrix.id }}/sample-app
+
+  floor-probe:
+    name: probe floor ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [library/go/module, library/go/cobra]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+          cache: false
+      - run: pip install cookiecutter
+      - run: python scripts/render.py --ci github --only ${{ matrix.id }} out
+      - run: GOTOOLCHAIN=go1.21.0 go test ./...
+        working-directory: out/${{ matrix.id }}/sample-app
