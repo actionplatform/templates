@@ -1,7 +1,7 @@
 {
   "project_name": "My Project",
   "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
-  "description": "Next.js 15 App Router with TypeScript and Vitest",
+  "description": "Next.js 16 App Router with TypeScript and Vitest",
   "author": "",
   "github_owner": "",
   "source_host": [

@@ -14,7 +14,7 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "lint": "eslint --config .code_quality/.eslintrc.json --no-eslintrc --ext .ts,.tsx src tests && npm run format",
+    "lint": "eslint --config .code_quality/eslint.config.mjs src tests && npm run format",
     "format": "prettier --config .code_quality/.prettierrc.json --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx}\"",
     "format:write": "prettier --config .code_quality/.prettierrc.json --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx}\"",
     "test": "vitest run",
@@ -23,37 +23,28 @@
     "test:rust": "npm run rust:prepare && cargo test --manifest-path src-tauri/Cargo.toml --locked"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.0.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0"
+    "@tauri-apps/api": "^2.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0",
-    "@testing-library/jest-dom": "^6.4.0",
-    "@testing-library/react": "^16.0.0",
-    "@testing-library/user-event": "^14.5.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^7.0.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "eslint": "^8.57.0",
-    "eslint-plugin-react": "^7.35.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "jsdom": "^27.4.0",
-    "prettier": "^3.2.0",
-    "typescript": "^5.4.0",
-    "vite": "^8.4.0",
-    "vitest": "^4.1.12"
-  },
-  "overrides": {
-    "cross-spawn": "^7.1.2",
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.10"
-    },
-    "flat-cache": {
-      "rimraf": "^6.0.0"
-    },
-    "glob": "^14.0.6"
+    "@eslint/js": "^9.39.5",
+    "@tauri-apps/cli": "^2.13.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

@@ -9,15 +9,15 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = ">={{ cookiecutter._python_version }}"
-redis = "^6.0.0"
+redis = "^8.2.1"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.0.3"
-fakeredis = "^2.26.0"
+pytest = "^9.2.0"
+fakeredis = "^2.42.0"
 
 [tool.poetry.group.code-quality.dependencies]
-ruff = "^0.17.0"
-mypy = "^1.13.0"
+ruff = "^0.17.8"
+mypy = "^2.5.0"
 
 [tool.ruff]
 extend = ".code_quality/ruff.toml"

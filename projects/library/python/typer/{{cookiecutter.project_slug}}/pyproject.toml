@@ -6,7 +6,7 @@ description = "{{ cookiecutter.description }}"
 readme = "README.md"
 {% if cookiecutter.__spdx %}license = "{{ cookiecutter.__spdx }}"
 {% endif %}requires-python = ">={{ cookiecutter._python_floor }}"
-dependencies = ["typer>=0.12"]
+dependencies = ["typer>=0.30"]
 
 [project.scripts]
 {{ cookiecutter.project_slug }} = "{{ cookiecutter.package_name }}.cli:app"
@@ -27,17 +27,17 @@ packages = [{ include = "{{ cookiecutter.package_name }}" }]
 
 [tool.poetry.dependencies]
 python = ">={{ cookiecutter._python_floor }}"
-typer = ">=0.12"
+typer = ">=0.30"
 
 [tool.poetry.scripts]
 {{ cookiecutter.project_slug }} = "{{ cookiecutter.package_name }}.cli:app"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.0.3"
+pytest = "^9.2.0"
 
 [tool.poetry.group.code-quality.dependencies]
-ruff = "^0.17.0"
-mypy = "^1.13.0"
+ruff = "^0.17.8"
+mypy = "^2.5.0"
 
 [tool.ruff]
 extend = ".code_quality/ruff.toml"

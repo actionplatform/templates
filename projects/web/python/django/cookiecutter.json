@@ -1,7 +1,7 @@
 {
   "project_name": "My Project",
   "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
-  "description": "Django 5 + Django REST framework + pytest",
+  "description": "Django 6 + Django REST framework + pytest",
   "author": "",
   "github_owner": "",
   "source_host": [

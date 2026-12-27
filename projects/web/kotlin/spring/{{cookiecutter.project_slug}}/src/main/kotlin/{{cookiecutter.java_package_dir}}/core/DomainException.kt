@@ -17,7 +17,7 @@ class NotFoundException(
 class ValidationException(
     message: String,
     field: String,
-) : DomainException(HttpStatus.UNPROCESSABLE_ENTITY, "invalid", message, field)
+) : DomainException(HttpStatus.UNPROCESSABLE_CONTENT, "invalid", message, field)
 
 class ConflictException(
     message: String,

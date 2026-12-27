@@ -31,5 +31,5 @@
   "_copy_without_render": [
     ".github"
   ],
-  "_rust_version": "1.80"
+  "_rust_version": "1.100"
 }

@@ -2,5 +2,8 @@
   "sdk": {
     "version": "{{ cookiecutter._dotnet_version }}.100",
     "rollForward": "latestFeature"
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
   }
 }

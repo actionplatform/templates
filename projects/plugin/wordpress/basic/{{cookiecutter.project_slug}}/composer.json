@@ -11,20 +11,20 @@
         "php": ">={{ cookiecutter._php_version }}"
     },
     "require-dev": {
-        "brain/monkey": "^2.6",
+        "brain/monkey": "^2.8",
         "ext-zip": "*",
         "php-parallel-lint/php-parallel-lint": "^1.4",
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5",
         "szepeviktor/phpstan-wordpress": "^2.0",
-        "wp-coding-standards/wpcs": "^3.1"
+        "wp-coding-standards/wpcs": "^3.4"
     },
     "config": {
         "sort-packages": true,
         "platform": {
-            "php": "{{ cookiecutter._php_version }}.0"
+            "php": "{{ cookiecutter._php_version }}.1"
         },
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,

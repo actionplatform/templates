@@ -5,7 +5,7 @@ let package = Package(
     name: "{{ cookiecutter.project_slug }}",
     platforms: [.macOS(.v13)],
     dependencies: [
-        .package(url: "https://github.com/vapor/vapor.git", from: "4.115.0")
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.122.4")
     ],
     targets: [
         .executableTarget(

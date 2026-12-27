@@ -1,7 +1,7 @@
 use axum::Json;
 
-use crate::models::Health;
 use crate::VERSION;
+use crate::models::Health;
 
 /// Every API exposes the version at `/health`.
 pub async fn health() -> Json<Health> {

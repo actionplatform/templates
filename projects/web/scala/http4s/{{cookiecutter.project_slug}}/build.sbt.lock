@@ -1,6 +1,6 @@
 {
   "lockVersion" : 1,
-  "timestamp" : "2026-11-29T00:00:10.794717072Z",
+  "timestamp" : "2026-12-27T08:04:43.264855650Z",
   "configurations" : [
     "compile",
     "debian",
@@ -20,11 +20,11 @@
     {
       "org" : "ch.qos.logback",
       "name" : "logback-classic",
-      "version" : "1.5.18",
+      "version" : "1.6.10",
       "artifacts" : [
         {
           "name" : "logback-classic.jar",
-          "hash" : "sha1:fc371f3fc97a639de2d67947cffb7518ec5e3d40"
+          "hash" : "sha1:ba339444abc5747437413a0bacd1a2f9ab823c71"
         }
       ],
       "configurations" : [
@@ -36,11 +36,11 @@
     {
       "org" : "ch.qos.logback",
       "name" : "logback-core",
-      "version" : "1.5.18",
+      "version" : "1.6.10",
       "artifacts" : [
         {
           "name" : "logback-core.jar",
-          "hash" : "sha1:6c0375624f6f36b4e089e2488ba21334a11ef13f"
+          "hash" : "sha1:a5d26ddbea9b1b6d1939d111536725e85bad1da0"
         }
       ],
       "configurations" : [
@@ -132,11 +132,11 @@
     {
       "org" : "io.circe",
       "name" : "circe-generic_3",
-      "version" : "0.14.10",
+      "version" : "0.14.17",
       "artifacts" : [
         {
           "name" : "circe-generic_3.jar",
-          "hash" : "sha1:659311966c58ea1ed59afcffddd0cc8a819ad51e"
+          "hash" : "sha1:86b5bdd300f6fd0dc768b5df29eaf201701cd6e5"
         }
       ],
       "configurations" : [
@@ -350,13 +350,27 @@
       ]
     },
     {
+      "org" : "org.portable-scala",
+      "name" : "portable-scala-reflect_2.13",
+      "version" : "1.1.3",
+      "artifacts" : [
+        {
+          "name" : "portable-scala-reflect_2.13.jar",
+          "hash" : "sha1:f9295253915f13387e1d4e5b54d531c95e6e2197"
+        }
+      ],
+      "configurations" : [
+        "test"
+      ]
+    },
+    {
       "org" : "org.scala-lang",
       "name" : "scala-library",
-      "version" : "2.13.18",
+      "version" : "3.10.1",
       "artifacts" : [
         {
           "name" : "scala-library.jar",
-          "hash" : "sha1:eb2086988c25b08705472cc750654570900362e5"
+          "hash" : "sha1:5e0cfd3ddb6263d836425cfce5371e6ea24db976"
         }
       ],
       "configurations" : [
@@ -368,11 +382,11 @@
     {
       "org" : "org.scala-lang",
       "name" : "scala3-library_3",
-      "version" : "3.3.9",
+      "version" : "3.10.1",
       "artifacts" : [
         {
           "name" : "scala3-library_3.jar",
-          "hash" : "sha1:e7fa78d579be8a5f33b00be9d59fab95d3146f0c"
+          "hash" : "sha1:b5c02701b23915815dd3c25e790a77092abb39c6"
         }
       ],
       "configurations" : [
@@ -398,11 +412,11 @@
     {
       "org" : "org.scalameta",
       "name" : "junit-interface",
-      "version" : "1.1.1",
+      "version" : "1.3.7",
       "artifacts" : [
         {
           "name" : "junit-interface.jar",
-          "hash" : "sha1:4e279187bd3d459d21d552fc9e382cbf4ee74908"
+          "hash" : "sha1:6a41b70a7031c5697b00a56b079a404259ccd27b"
         }
       ],
       "configurations" : [
@@ -412,11 +426,11 @@
     {
       "org" : "org.scalameta",
       "name" : "munit-diff_3",
-      "version" : "1.1.1",
+      "version" : "1.3.7",
       "artifacts" : [
         {
           "name" : "munit-diff_3.jar",
-          "hash" : "sha1:929843a2477f597a0ab5e822365d75fe19f8cae6"
+          "hash" : "sha1:0762a49005acaceff4aa469cc4d73353b2e7dd5d"
         }
       ],
       "configurations" : [
@@ -426,11 +440,11 @@
     {
       "org" : "org.scalameta",
       "name" : "munit_3",
-      "version" : "1.1.1",
+      "version" : "1.3.7",
       "artifacts" : [
         {
           "name" : "munit_3.jar",
-          "hash" : "sha1:3ffac774e1daefbe6131497b6fb71be58e270060"
+          "hash" : "sha1:ee4d79103d0ea697b5d83b86bc6449f4c392002b"
         }
       ],
       "configurations" : [
@@ -456,11 +470,11 @@
     {
       "org" : "org.slf4j",
       "name" : "slf4j-api",
-      "version" : "2.0.17",
+      "version" : "2.0.19",
       "artifacts" : [
         {
           "name" : "slf4j-api.jar",
-          "hash" : "sha1:d9e58ac9c7779ba3bf8142aff6c830617a7fe60f"
+          "hash" : "sha1:efad9817997b3a6ce9e058f92e612917a744c290"
         }
       ],
       "configurations" : [
@@ -664,11 +678,11 @@
     {
       "org" : "org.typelevel",
       "name" : "jawn-parser_3",
-      "version" : "1.7.0",
+      "version" : "1.8.0",
       "artifacts" : [
         {
           "name" : "jawn-parser_3.jar",
-          "hash" : "sha1:1df84be8061bf37ccd32de5b85c091ab0230538c"
+          "hash" : "sha1:e4f4b68d597fbb3c8d319f22c867776e735ad1c6"
         }
       ],
       "configurations" : [
@@ -728,11 +742,11 @@
     {
       "org" : "org.typelevel",
       "name" : "munit-cats-effect_3",
-      "version" : "2.1.0",
+      "version" : "2.2.1",
       "artifacts" : [
         {
           "name" : "munit-cats-effect_3.jar",
-          "hash" : "sha1:9d6d1d0bf75a0c66148c28cce678ca2c7f8aed84"
+          "hash" : "sha1:72d846bd6c1796c1081d5c4083600f210b4805e6"
         }
       ],
       "configurations" : [

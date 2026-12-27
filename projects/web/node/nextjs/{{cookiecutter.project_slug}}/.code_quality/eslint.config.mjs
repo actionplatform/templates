@@ -1,10 +1,10 @@
-import { FlatCompat } from "@eslint/eslintrc";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
-
-export default [
+const config = [
   { ignores: ["dist/", "node_modules/", "coverage/", "next-env.d.ts"] },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...nextVitals,
+  ...nextTypescript,
   {
     rules: {
       eqeqeq: "error",
@@ -12,3 +12,5 @@ export default [
     },
   },
 ];
+
+export default config;

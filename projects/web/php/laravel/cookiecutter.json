@@ -1,7 +1,7 @@
 {
   "project_name": "My Project",
   "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
-  "description": "Laravel 12 API",
+  "description": "Laravel 13 API",
   "author": "",
   "github_owner": "",
   "source_host": [
