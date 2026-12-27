@@ -33,7 +33,7 @@
     "build.sbt.lock"
   ],
   "_java_version": "25",
-  "_scala_version": "3.3.6",
-  "_sbt_version": "1.11.7",
-  "_sbt_image_tag": "eclipse-temurin-25.0.5_8_1.13.1_3.10.1"
+  "_scala_version": "3.10.1",
+  "_sbt_version": "1.13.2",
+  "_sbt_image_tag": "eclipse-temurin-25.0.5.1_2_1.13.2_3.10.1"
 }

@@ -28,8 +28,8 @@ defmodule {{ cookiecutter.__module }}.MixProject do
 
   defp deps do
     [
-      {:phoenix, "~> 1.7"},
-      {:bandit, "~> 1.5"},
+      {:phoenix, "~> 1.8"},
+      {:bandit, "~> 1.16"},
       {:jason, "~> 1.4"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
     ]

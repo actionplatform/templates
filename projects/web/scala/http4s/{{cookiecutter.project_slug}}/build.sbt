@@ -13,11 +13,11 @@ lazy val root = (project in file("."))
       "org.http4s" %% "http4s-ember-server" % "0.23.39",
       "org.http4s" %% "http4s-dsl" % "0.23.39",
       "org.http4s" %% "http4s-circe" % "0.23.39",
-      "io.circe" %% "circe-generic" % "0.14.10",
-      "ch.qos.logback" % "logback-classic" % "1.5.18",
-      "org.scalameta" %% "munit" % "1.1.1" % Test,
-      "org.typelevel" %% "munit-cats-effect" % "2.1.0" % Test
+      "io.circe" %% "circe-generic" % "0.14.17",
+      "ch.qos.logback" % "logback-classic" % "1.6.10",
+      "org.scalameta" %% "munit" % "1.3.7" % Test,
+      "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test
     ),
-    dependencyOverrides += "org.typelevel" %% "jawn-parser" % "1.7.0",
+    dependencyOverrides += "org.typelevel" %% "jawn-parser" % "1.8.0",
     Test / fork := true
   )
