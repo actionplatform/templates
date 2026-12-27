@@ -1,6 +1,6 @@
 mod commands;
 
-pub use commands::{app_info, greeting, AppInfo};
+pub use commands::{AppInfo, app_info, greeting};
 
 pub fn run() {
     tauri::Builder::default()

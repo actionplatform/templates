@@ -16,7 +16,7 @@ object App:
     }
 
     val api = HttpRoutes.of[IO] {
-      case GET -> Root / "items" => items.list.flatMap(Ok(_))
+      case GET -> Root / "items"        => items.list.flatMap(Ok(_))
       case req @ POST -> Root / "items" =>
         req.attemptAs[ItemCreate].value.flatMap {
           case Left(_)     => BadRequest(ErrorBody("invalid json body"))
