@@ -15,11 +15,8 @@
     "build": "rm -f build/extension.zip && mkdir -p build && zip -r build/extension.zip manifest.json background.js popup content shared -x '*.DS_Store'"
   },
   "devDependencies": {
-    "eslint": "^9.0.0",
-    "globals": "^15.0.0",
-    "prettier": "^3.3.0"
-  },
-  "overrides": {
-    "cross-spawn": "^7.1.2"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }
