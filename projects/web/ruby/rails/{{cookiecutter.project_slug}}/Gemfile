@@ -4,14 +4,14 @@ source "https://rubygems.org"
 
 ruby ">= {{ cookiecutter._ruby_version }}"
 
-gem "puma", "~> 7.0"
+gem "puma", "~> 8.2"
 gem "rails", "~> 8.1"
-gem "sqlite3", "~> 2.7"
+gem "sqlite3", "~> 2.12"
 
 group :development, :test do
-  gem "rspec-rails", "~> 8.0"
-  gem "rubocop", "~> 1.69", require: false
-  gem "rubocop-rails", "~> 2.30", require: false
-  gem "rubocop-rspec", "~> 3.3", require: false
-  gem "rubocop-rspec_rails", "~> 2.30", require: false
+  gem "rspec-rails", "~> 8.1"
+  gem "rubocop", "~> 1.93", require: false
+  gem "rubocop-rails", "~> 2.38", require: false
+  gem "rubocop-rspec", "~> 3.11", require: false
+  gem "rubocop-rspec_rails", "~> 2.34", require: false
 end

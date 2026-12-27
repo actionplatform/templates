@@ -31,5 +31,5 @@
     ".github",
     "Gemfile.lock"
   ],
-  "_ruby_version": "3.3"
+  "_ruby_version": "4.0"
 }

@@ -16,7 +16,8 @@ GEM
       ast (~> 2.4.1)
       racc
     prism (2.1.0)
-    puma (8.1.3)
+    prism (2.1.0-x86_64-darwin)
+    puma (8.2.1)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
@@ -86,22 +87,23 @@ GEM
     webrick (1.9.2)
 
 PLATFORMS
+  x86_64-darwin-23
   x86_64-darwin-25
   x86_64-linux
 
 DEPENDENCIES
-  puma (~> 8.1)
-  rack-test (~> 2.1)
-  rackup (~> 2.1)
+  puma (~> 8.2)
+  rack-test (~> 2.3)
+  rackup (~> 2.3)
   rspec (~> 3.13)
-  rubocop (~> 1.69)
-  rubocop-rspec (~> 3.3)
-  sinatra (~> 4.1)
-  sinatra-contrib (~> 4.1)
+  rubocop (~> 1.93)
+  rubocop-rspec (~> 3.11)
+  sinatra (~> 4.2)
+  sinatra-contrib (~> 4.2)
   webrick (~> 1.9)
 
 RUBY VERSION
-   ruby 4.0.10p0
+  ruby 4.0.10p0
 
 BUNDLED WITH
-   2.5.22
+  4.1.4
