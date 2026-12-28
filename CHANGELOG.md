@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.15.0 — 2026-12-28
+
+### Features
+- **services:** add redis, mysql, object storage and dokploy providers (#49)
+- **automation:** add a Go automation template (#50)
+
+### Bug Fixes
+- **services:** run object storage on the maintained MinIO images (#49)
+
 ## v0.14.2 — 2026-12-28
 
 ### Bug Fixes
