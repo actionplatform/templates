@@ -5,6 +5,9 @@ image: composer:2
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: php
+
 check:
   extends: .ap-check
   rules:

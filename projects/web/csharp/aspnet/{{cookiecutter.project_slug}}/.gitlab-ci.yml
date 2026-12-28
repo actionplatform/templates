@@ -5,6 +5,9 @@ image: mcr.microsoft.com/dotnet/sdk:{{ cookiecutter._dotnet_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: csharp
+
 check:
   extends: .ap-check
   rules:

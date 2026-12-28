@@ -24,8 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actionplatform/ci-github/setup@v1
+        with:
+          language: go
       - uses: actionplatform/ci-github/check@v1
+        with:
+          language: go
       - uses: actionplatform/ci-github/publish@v1
         with:
+          language: go
           version: ${{ inputs.version }}
           registry: ${{ inputs.registry }}

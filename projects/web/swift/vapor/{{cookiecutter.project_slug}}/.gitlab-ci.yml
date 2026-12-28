@@ -5,6 +5,9 @@ image: swift:{{ cookiecutter._swift_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: swift
+
 check:
   extends: .ap-check
   rules:

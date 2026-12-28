@@ -13,4 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actionplatform/ci-github/setup@v1
+        with:
+          language: scala
       - uses: actionplatform/ci-github/check@v1
+        with:
+          language: scala

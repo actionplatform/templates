@@ -1,4 +1,5 @@
-"""Render every project template the way the platform does and check the result.
+"""Render every project template the way the platform does and check the result. The platform keeps the tables of
+`platform.toml` in its record, so the rendered project ends without the file.
 
     python scripts/render.py --list            # the matrix: one line of JSON per template
     python scripts/render.py --list --changed FILE   # only the templates the listed paths touch
@@ -32,6 +33,15 @@ CHECK_NAMES = {
     },
     "gitlab": {".gitlab-ci.yml": ["gitflow:", "conventional-commit:"]},
     "bitbucket": {"bitbucket-pipelines.yml": ["name: gitflow", "name: conventional-commit"]},
+}
+LANGUAGE_LINES = {
+    "github": {
+        ".github/workflows/code-quality.yml": "          language: {}",
+        ".github/workflows/publish.yml": "          language: {}",
+    },
+    "gitlab": {".gitlab-ci.yml": "  AP_LANGUAGE: {}"},
+    "jenkins": {"Jenkinsfile": "language: '{}'"},
+    "bitbucket": {"bitbucket-pipelines.yml": "export AP_LANGUAGE={}"},
 }
 LOCKFILES = {
     "pyproject.toml": "poetry.lock",
@@ -93,6 +103,7 @@ def render(template: dict, ci: str, out: Path) -> Path:
         )
     )
     check(path, ci, template)
+    (path / "platform.toml").unlink()
 
     return path
 
@@ -127,6 +138,12 @@ def check(project: Path, ci: str, template: dict) -> None:
 
         if manifest.get("gitflow", {}).get("protection", {}).get("enforce") is not True:
             problems.append("platform.toml lacks [gitflow.protection] enforce = true")
+
+    for rel, line in LANGUAGE_LINES[ci].items():
+        path = project / rel
+
+        if path.exists() and line.format(template["language"]) not in path.read_text():
+            problems.append(f"{rel} does not pass the language {template['language']}")
 
     for rel, names in CHECK_NAMES.get(ci, {}).items():
         path = project / rel

@@ -3,7 +3,7 @@
     python scripts/shared.py --write   # copy _shared into every template
     python scripts/shared.py --check   # exit 1 when a template drifted from _shared
 
-Shared: the four GitHub workflows and `dependabot.yml` (`__ECOSYSTEM__` becomes the language's
+Shared: the four GitHub workflows (`__LANGUAGE__` becomes the language, in every CI file) and `dependabot.yml` (`__ECOSYSTEM__` becomes the language's
 package ecosystem), `.gitlab-ci.yml`, `Jenkinsfile` and `bitbucket-pipelines.yml` (`__IMAGE__`
 becomes the language's CI image), the post-generation hook, `.editorconfig`, `.gitattributes`, `LICENSE`,
 `.gitignore` (`gitignore/common` + `gitignore/<language>`), `publish.yml` for the `library` type
@@ -57,6 +57,21 @@ RUNNERS = {
 TYPE_DEPENDABOT = {
     "desktop": [("cargo", "/src-tauri")],
 }
+
+DOCS_TYPE = [
+    (
+        ".github/workflows/code-quality.yml",
+        "      - uses: actionplatform/ci-github/check@v1\n        with:\n",
+        "          type: docs\n",
+    ),
+    (".gitlab-ci.yml", "variables:\n", "  AP_TYPE: docs\n"),
+    ("Jenkinsfile", "apPipeline(", "type: 'docs', "),
+    (
+        "bitbucket-pipelines.yml",
+        "          - *ap-fetch\n          - export AP_LANGUAGE=python\n",
+        "          - export AP_TYPE=docs\n",
+    ),
+]
 
 CI_FILES = [
     ".github/workflows/code-quality.yml",
@@ -112,10 +127,14 @@ def expected(template: Path) -> dict[Path, str]:
             (SHARED / rel)
             .read_text()
             .replace("__IMAGE__", IMAGES[language])
+            .replace("__LANGUAGE__", language)
             .replace("__ECOSYSTEM__", ECOSYSTEMS[language])
         )
         if rel == ".github/workflows/code-quality.yml" and language in RUNNERS:
             text = text.replace("runs-on: ubuntu-latest", f"runs-on: {RUNNERS[language]}")
+
+        if stack == "mkdocs":
+            text = with_docs_type(rel, text)
 
         if rel == ".github/dependabot.yml":
             text += dependabot_extra(data.get("_type"))
@@ -124,7 +143,7 @@ def expected(template: Path) -> dict[Path, str]:
 
     if data.get("_type") == "library":
         for rel in LIBRARY_FILES:
-            text = (SHARED / rel.split("/")[-1]).read_text()
+            text = (SHARED / rel.split("/")[-1]).read_text().replace("__LANGUAGE__", language)
 
             if language == "python":
                 text = text.replace(
@@ -143,6 +162,20 @@ def expected(template: Path) -> dict[Path, str]:
         files[agents] = with_head(agents.read_text(), (SHARED / "AGENTS.md").read_text())
 
     return files
+
+
+def with_docs_type(rel: str, text: str) -> str:
+    """`text` with the type an MkDocs site hands to the check, after its anchor."""
+    for path, anchor, line in DOCS_TYPE:
+        if path != rel:
+            continue
+
+        if anchor not in text:
+            sys.exit(f"_shared/{rel} lacks the anchor of the docs type: {anchor!r}")
+
+        text = text.replace(anchor, anchor + line, 1)
+
+    return text
 
 
 def dependabot_extra(type_: str | None) -> str:

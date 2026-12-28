@@ -13,6 +13,8 @@ definitions:
         name: Check
         script:
           - *ap-fetch
+          - export AP_LANGUAGE=python
+          - export AP_TYPE=docs
           - .ap/setup.sh
           - .ap/check.sh
     - step: &ap-conventional-commit
