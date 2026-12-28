@@ -5,6 +5,10 @@ image: python:{{ cookiecutter._python_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_TYPE: docs
+  AP_LANGUAGE: python
+
 check:
   extends: .ap-check
   rules:

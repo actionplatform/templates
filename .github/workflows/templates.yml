@@ -141,6 +141,9 @@ jobs:
 
       - name: setup and check (ci-scripts v1)
         working-directory: ${{ env.PROJECT }}
+        env:
+          AP_LANGUAGE: ${{ matrix.template.language != 'none' && matrix.template.language || '' }}
+          AP_TYPE: ${{ matrix.template.type }}
         run: |
           mkdir -p .ap
           for s in lib setup check; do

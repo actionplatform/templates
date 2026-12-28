@@ -5,6 +5,9 @@ image: golang:{{ cookiecutter._go_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: go
+
 check:
   extends: .ap-check
   rules:

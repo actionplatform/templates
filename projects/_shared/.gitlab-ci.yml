@@ -5,6 +5,9 @@ image: __IMAGE__
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: __LANGUAGE__
+
 check:
   extends: .ap-check
   rules:

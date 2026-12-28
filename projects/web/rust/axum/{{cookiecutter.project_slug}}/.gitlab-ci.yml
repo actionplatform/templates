@@ -5,6 +5,9 @@ image: rust:{{ cookiecutter._rust_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: rust
+
 check:
   extends: .ap-check
   rules:

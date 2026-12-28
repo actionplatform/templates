@@ -1,7 +1,7 @@
 {
   "project_name": "My Project",
   "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
-  "description": "Only platform.toml + .code_quality/",
+  "description": "Only a README and .code_quality/",
   "author": "",
   "github_owner": "",
   "source_host": [

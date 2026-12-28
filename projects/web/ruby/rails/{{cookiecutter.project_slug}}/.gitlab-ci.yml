@@ -5,6 +5,9 @@ image: ruby:{{ cookiecutter._ruby_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: ruby
+
 check:
   extends: .ap-check
   rules:

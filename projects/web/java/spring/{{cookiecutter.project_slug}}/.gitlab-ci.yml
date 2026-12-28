@@ -5,6 +5,9 @@ image: maven:3-eclipse-temurin-{{ cookiecutter._java_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: java
+
 check:
   extends: .ap-check
   rules:

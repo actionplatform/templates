@@ -5,6 +5,9 @@ image: node:{{ cookiecutter._node_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: node
+
 check:
   extends: .ap-check
   rules:

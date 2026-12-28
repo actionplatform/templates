@@ -5,6 +5,9 @@ image: sbtscala/scala-sbt:{{ cookiecutter._sbt_image_tag }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: scala
+
 check:
   extends: .ap-check
   rules:

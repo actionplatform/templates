@@ -5,6 +5,9 @@ image: elixir:{{ cookiecutter._elixir_version }}
 
 stages: [test, deploy]
 
+variables:
+  AP_LANGUAGE: elixir
+
 check:
   extends: .ap-check
   rules:
