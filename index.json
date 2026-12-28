@@ -672,6 +672,20 @@
       }
     },
     {
+      "id": "automation/go/basic",
+      "type": "automation",
+      "stack": "go",
+      "template": "basic",
+      "framework": "flag",
+      "language": "go",
+      "description": "Simple Go automation",
+      "default": true,
+      "icons": {
+        "language": "assets/icons/go.svg",
+        "framework": "assets/icons/go.svg"
+      }
+    },
+    {
       "id": "job/python/basic",
       "type": "job",
       "stack": "python",
