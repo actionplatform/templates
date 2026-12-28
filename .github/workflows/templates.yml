@@ -166,3 +166,76 @@ jobs:
           rustup toolchain install
           npm run lint:rust
           npm run test:rust
+
+  services:
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.list.outputs.services }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install cookiecutter
+      - id: list
+        run: echo "services=$(python scripts/services.py --list)" >> "$GITHUB_OUTPUT"
+
+  service:
+    name: service ${{ matrix.entry.service }} (${{ matrix.entry.provider }})
+    needs: services
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJson(needs.services.outputs.services) }}
+    env:
+      SERVICE: ${{ matrix.entry.service }}
+      PROVIDER: ${{ matrix.entry.provider }}
+      PROJECT: out/${{ matrix.entry.service }}/${{ matrix.entry.provider }}/sample-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install cookiecutter
+      - run: python scripts/services.py --service "$SERVICE" --provider "$PROVIDER" out
+      - name: shell syntax
+        run: bash -n "$PROJECT/services/$SERVICE/up" && bash -n "$PROJECT/services/$SERVICE/link"
+
+      - name: up, link and connect
+        if: matrix.entry.provider == 'docker'
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          "./services/$SERVICE/up"
+          eval "$("./services/$SERVICE/link")"
+
+          case "$SERVICE" in
+            postgres)
+              docker run --rm --network host postgres:18-alpine psql "$DATABASE_URL" -c 'select 1'
+              ;;
+            mysql)
+              docker run --rm --network host mysql:8.4 mysql -h 127.0.0.1 -u app -papp "${DATABASE_URL##*/}" -e 'select 1'
+              ;;
+            redis)
+              docker run --rm --network host redis:8-alpine redis-cli -u "$REDIS_URL" ping | grep PONG
+              ;;
+            object-storage)
+              aws --endpoint-url "$S3_ENDPOINT" s3api head-bucket --bucket "$S3_BUCKET"
+              ;;
+            *)
+              echo "no probe for $SERVICE" && exit 1
+              ;;
+          esac
+
+      - if: startsWith(matrix.entry.provider, 'aws-')
+        uses: hashicorp/setup-terraform@v3
+      - name: terraform validate
+        if: startsWith(matrix.entry.provider, 'aws-')
+        working-directory: ${{ env.PROJECT }}/services/${{ matrix.entry.service }}
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: up and link against a stand-in Dokploy
+        if: matrix.entry.provider == 'dokploy'
+        run: python scripts/fake_dokploy.py "$PROJECT" "$SERVICE"

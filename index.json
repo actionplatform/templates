@@ -943,9 +943,39 @@
       "description": "PostgreSQL database",
       "providers": [
         "docker",
-        "aws-rds"
+        "aws-rds",
+        "dokploy"
       ],
       "icon": "assets/icons/postgresql.svg"
+    },
+    {
+      "id": "redis",
+      "description": "Redis cache and queue",
+      "providers": [
+        "docker",
+        "aws-elasticache",
+        "dokploy"
+      ],
+      "icon": "assets/icons/redis.svg"
+    },
+    {
+      "id": "mysql",
+      "description": "MySQL database",
+      "providers": [
+        "docker",
+        "aws-rds",
+        "dokploy"
+      ],
+      "icon": "assets/icons/mysql.svg"
+    },
+    {
+      "id": "object-storage",
+      "description": "S3 compatible object storage",
+      "providers": [
+        "docker",
+        "aws-s3"
+      ],
+      "icon": "assets/icons/object-storage.svg"
     }
   ]
 }
