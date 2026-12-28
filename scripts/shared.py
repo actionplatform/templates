@@ -94,7 +94,7 @@ def templates() -> list[Path]:
     return sorted(
         p.parent
         for p in (ROOT / "projects").rglob("cookiecutter.json")
-        if (p.parent / SLUG / "platform.toml").exists()
+        if (p.parent / SLUG / "template-tables.toml").exists()
     )
 
 
