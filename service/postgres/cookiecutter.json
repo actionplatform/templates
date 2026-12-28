@@ -5,7 +5,8 @@
   "service_name": "postgres",
   "provider": [
     "docker",
-    "aws-rds"
+    "aws-rds",
+    "dokploy"
   ],
   "package_name": "{{ cookiecutter.project_slug|replace('-', '_') }}",
   "_kind": "service",

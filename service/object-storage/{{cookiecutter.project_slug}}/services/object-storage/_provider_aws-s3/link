@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+STAGE="${STAGE:-dev}"
+REGION="${AWS_REGION:-us-east-1}"
+BUCKET=$(aws ssm get-parameter --region "$REGION" --name "/{{ cookiecutter.project_slug }}/${STAGE}/S3_BUCKET" --query Parameter.Value --output text)
+echo "export S3_ENDPOINT=\"https://s3.${REGION}.amazonaws.com\""
+echo "export S3_BUCKET=\"$BUCKET\""
+echo "export AWS_REGION=\"$REGION\""

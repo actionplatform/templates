@@ -1,0 +1,15 @@
+{
+  "project_name": "My Project",
+  "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
+  "github_owner": "",
+  "service_name": "object-storage",
+  "provider": [
+    "docker",
+    "aws-s3"
+  ],
+  "package_name": "{{ cookiecutter.project_slug|replace('-', '_') }}",
+  "_kind": "service",
+  "_service": "object-storage",
+  "_description": "S3 compatible object storage",
+  "_copy_without_render": []
+}
