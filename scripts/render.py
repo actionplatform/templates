@@ -1,5 +1,5 @@
 """Render every project template the way the platform does and check the result. The platform keeps the tables of
-`platform.toml` in its record, so the rendered project ends without the file.
+`template-tables.toml` in its record, so the rendered project ends without the file.
 
     python scripts/render.py --list            # the matrix: one line of JSON per template
     python scripts/render.py --list --changed FILE   # only the templates the listed paths touch
@@ -103,7 +103,7 @@ def render(template: dict, ci: str, out: Path) -> Path:
         )
     )
     check(path, ci, template)
-    (path / "platform.toml").unlink()
+    (path / "template-tables.toml").unlink()
 
     return path
 
@@ -131,13 +131,13 @@ def check(project: Path, ci: str, template: dict) -> None:
             if provider != ci and exists:
                 problems.append(f"{rel} left behind for ci={ci}")
 
-    if not (project / "platform.toml").exists():
-        problems.append("platform.toml missing")
+    if not (project / "template-tables.toml").exists():
+        problems.append("template-tables.toml missing")
     else:
-        manifest = tomllib.loads((project / "platform.toml").read_text())
+        manifest = tomllib.loads((project / "template-tables.toml").read_text())
 
         if manifest.get("gitflow", {}).get("protection", {}).get("enforce") is not True:
-            problems.append("platform.toml lacks [gitflow.protection] enforce = true")
+            problems.append("template-tables.toml lacks [gitflow.protection] enforce = true")
 
     for rel, line in LANGUAGE_LINES[ci].items():
         path = project / rel
