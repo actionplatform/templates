@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.14.2 — 2026-12-28
+
+### Bug Fixes
+- pass the language and the type to CI and the Docker build (#261) (#262)
+
+### Chores
+- **platform:** remove platform.toml (#259) (#260)
+
 ## v0.14.1 — 2026-12-27
 
 ### Bug Fixes
